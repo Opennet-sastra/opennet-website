@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>opennet: the open-source Rust core for SASTRA student apps</title>
+  <meta name="description" content="opennet logs in, solves the captcha and scrapes your SASTRA data entirely on your device. Bring your own UI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <!-- scroll progress, styled like a git push -->
+  <div class="push-bar" aria-hidden="true">
+    <span class="push-fill"></span>
+    <span class="push-label">Writing objects: <b id="push-pct">0</b>%</span>
+  </div>
+
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="logo">
+      <span class="logo-brace">{</span>opennet<span class="logo-brace">}</span><span class="caret"></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#why">why</a>
+      <a href="#data">data</a>
+      <a href="#arch">architecture</a>
+      <a href="#code">quick start</a>
+      <a href="#roadmap">roadmap</a>
+      <a href="#tasks">tasks</a>
+      <a href="#download">download</a>
+    </nav>
+    <div class="nav-actions">
+    <a class="btn btn-sponsor btn-sm" href="#sponsor"><span class="heart">♥</span><span>Sponsor</span></a>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/Opennet-sastra/project-opensource" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span>Star on GitHub</span>
+    </a>
+    </div>
+  </header>
+
+  <!-- floating sponsor pill, appears after you've scrolled a while -->
+  <a href="#sponsor" class="float-sponsor" id="float-sponsor" aria-label="Sponsor opennet">
+    <span class="heart">♥</span> fuel this project
+  </a>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="pill reveal" data-anim="build">
+          <span class="dot"></span> alpha · MIT OR Apache-2.0 · built in Rust
+        </p>
+        <h1 class="hero-title">
+          <span class="line" data-scramble>Your data.</span>
+          <span class="line" data-scramble>Your device.</span>
+          <span class="line accent" data-scramble>Your UI.</span>
+        </h1>
+        <p class="hero-sub reveal" data-anim="build" style="--d:.9s">
+          <strong>opennet</strong> is an open-source Rust core for building SASTRA student apps.
+          It logs in, solves the captcha and scrapes your data <em>entirely on your device</em>.
+          No backend. No tracking. Bring your own UI.
+        </p>
+        <div class="hero-cta reveal" data-anim="build" style="--d:1.1s">
+          <a class="btn btn-primary" href="#download">⬇ download the app</a>
+          <a class="btn btn-ghost" href="#code">$ build with the core</a>
+        </div>
+      </div>
+
+      <div class="term hero-term reveal" data-anim="rise" style="--d:.3s">
+        <div class="term-bar">
+          <i></i><i></i><i></i>
+          <span>~/opennet: zsh</span>
+        </div>
+        <pre class="term-body" id="hero-term" aria-label="Example terminal session"></pre>
+      </div>
+
+      <a href="#why" class="scroll-hint" aria-label="Scroll down">
+        <span>scroll to compile</span>
+        <span class="mouse"><span></span></span>
+      </a>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats">
+      <div class="stat reveal" data-anim="build" style="--i:0">
+        <b class="count" data-to="0">0</b><span>backend servers</span>
+      </div>
+      <div class="stat reveal" data-anim="build" style="--i:1">
+        <b class="count" data-to="0">0</b><span>third-party APIs</span>
+      </div>
+      <div class="stat reveal" data-anim="build" style="--i:2">
+        <b class="count" data-to="5">0</b><span>core crates</span>
+      </div>
+      <div class="stat reveal" data-anim="build" style="--i:3">
+        <b class="count" data-to="13">0</b><span>data sources</span>
+      </div>
+      <div class="stat reveal" data-anim="build" style="--i:4">
+        <b>#![forbid(unsafe)]</b><span>workspace-wide</span>
+      </div>
+    </section>
+
+    <!-- ============ WHY ============ -->
+    <section id="why" class="section">
+      <header class="sec-head">
+        <p class="sec-tag reveal" data-anim="type">// 01 · why opennet</p>
+        <h2 class="reveal" data-anim="build">Solve it <span class="hl">once</span>. Share it with <span class="hl">everyone</span>.</h2>
+        <p class="sec-lead reveal" data-anim="build">
+          Every student app ends up re-solving the same problems: logging into the portal,
+          beating its captcha and parsing fragile HTML. opennet does that work once, in a
+          reusable library, so you can focus on building something great.
+        </p>
+      </header>
+
+      <div class="grid cards">
+        <article class="card reveal" data-anim="rise" style="--i:0">
+          <div class="card-ico">🔒</div>
+          <h3>Private by design</h3>
+          <p>The library talks only to SASTRA's own websites. Your password never goes anywhere else.</p>
+          <code class="card-foot">net::egress == sastra.edu</code>
+        </article>
+        <article class="card reveal" data-anim="rise" style="--i:1">
+          <div class="card-ico">🧠</div>
+          <h3>On-device captcha</h3>
+          <p>A bundled ONNX OCR model reads the portal captcha locally, with no network round-trip.</p>
+          <code class="card-foot">captcha::solve() → local</code>
+        </article>
+        <article class="card reveal" data-anim="rise" style="--i:2">
+          <div class="card-ico">🧩</div>
+          <h3>UI-agnostic core</h3>
+          <p>Plain Rust types and async functions. Use Dioxus, Tauri, Slint, egui, a CLI, or FFI to Kotlin, Swift or Flutter.</p>
+          <code class="card-foot">impl YourUi for opennet</code>
+        </article>
+        <article class="card reveal" data-anim="rise" style="--i:3">
+          <div class="card-ico">⚡</div>
+          <h3>Fast &amp; small</h3>
+          <p>Native code, a size-optimised release profile and no JavaScript runtime.</p>
+          <code class="card-foot">opt-level = "z"</code>
+        </article>
+        <article class="card reveal" data-anim="rise" style="--i:4">
+          <div class="card-ico">🛡️</div>
+          <h3>Secure defaults</h3>
+          <p>TLS verification is always on, <code>unsafe</code> is forbidden and secrets are redacted from <code>Debug</code>.</p>
+          <code class="card-foot">password: "[REDACTED]"</code>
+        </article>
+        <article class="card card-cta reveal" data-anim="rise" style="--i:5">
+          <div class="card-ico">🌱</div>
+          <h3>Community-owned</h3>
+          <p>Built in the open by students, for students. First-time contributors are very welcome.</p>
+          <a href="#contribute" class="card-foot link">git checkout -b you →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ DATA ============ -->
+    <section id="data" class="section">
+      <header class="sec-head">
+        <p class="sec-tag reveal" data-anim="type">// 02 · what you get</p>
+        <h2 class="reveal" data-anim="build">Everything a student needs, <span class="hl">typed</span>.</h2>
+      </header>
+
+      <div class="grid two">
+        <div class="panel reveal" data-anim="rise">
+          <div class="panel-head">
+            <span class="badge badge-lock">🔐 login required</span>
+            <h3>Student portal</h3>
+            <code>webstream.sastra.edu</code>
+          </div>
+          <ul class="chips" data-stagger>
+            <li>Profile</li><li>Attendance</li><li>Internal marks</li><li>Grades &amp; GPA</li>
+            <li>Exam schedule</li><li>Hostel</li><li>Absent hours</li><li>Course history</li>
+          </ul>
+        </div>
+        <div class="panel reveal" data-anim="rise" style="--i:1">
+          <div class="panel-head">
+            <span class="badge badge-open">🌐 no login</span>
+            <h3>Public website</h3>
+            <code>sastra.edu</code>
+          </div>
+          <ul class="chips" data-stagger>
+            <li>Academic updates</li><li>News &amp; events</li><li>Curriculum &amp; syllabus PDFs</li>
+            <li>Faculty directory</li><li>Academic calendar</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- captcha pipeline -->
+      <div class="pipeline reveal" data-anim="rise" id="pipeline">
+        <div class="captcha" aria-hidden="true">
+          <span>x</span><span>7</span><span>k</span><span>2</span><span>p</span>
+          <i class="noise n1"></i><i class="noise n2"></i><i class="noise n3"></i>
+        </div>
+        <ol class="stages">
+          <li>fetch</li>
+          <li>preprocess</li>
+          <li>ONNX model</li>
+          <li>CTC decode</li>
+          <li>login ✓</li>
+        </ol>
+        <div class="decoded">
+          <span class="muted">output:</span> <b id="decoded">"_____"</b>
+          <small class="muted">runs locally · 0 network calls</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ARCHITECTURE ============ -->
+    <section id="arch" class="section">
+      <header class="sec-head">
+        <p class="sec-tag reveal" data-anim="type">// 03 · architecture</p>
+        <h2 class="reveal" data-anim="build">A strict, <span class="hl">layered</span> workspace.</h2>
+        <p class="sec-lead reveal" data-anim="build">
+          Apps depend on one crate, <code>sync</code>. Everything below it is small, focused and testable.
+        </p>
+      </header>
+
+      <div class="arch-wrap">
+        <svg class="arch" id="arch-svg" viewBox="0 0 800 520" role="img" aria-label="Crate dependency diagram">
+          <defs>
+            <linearGradient id="wire" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="var(--green)" />
+              <stop offset="1" stop-color="var(--cyan)" />
+            </linearGradient>
+          </defs>
+          <!-- wires -->
+          <path class="wire" id="w1" d="M400 92 V158" />
+          <path class="wire" id="w2" d="M400 222 V262 H150 V300" />
+          <path class="wire" id="w3" d="M400 222 V300" />
+          <path class="wire" id="w4" d="M400 222 V262 H650 V300" />
+          <path class="wire" id="w5" d="M150 364 V410 H400 V440" />
+          <path class="wire" id="w6" d="M650 364 V410 H400 V440" />
+
+          <!-- packets -->
+          <circle r="4" class="packet"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+          <circle r="4" class="packet"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+          <circle r="4" class="packet"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+          <circle r="4" class="packet"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
+          <circle r="4" class="packet"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#w5"/></animateMotion></circle>
+          <circle r="4" class="packet"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#w6"/></animateMotion></circle>
+
+          <!-- nodes -->
+          <g class="node n-app" style="--o:0">
+            <rect x="300" y="28" width="200" height="64" rx="12" />
+            <text x="400" y="56" class="t-name">your app / UI</text>
+            <text x="400" y="76" class="t-desc">Dioxus · Tauri · egui · CLI</text>
+          </g>
+          <g class="node n-core" style="--o:1">
+            <rect x="300" y="158" width="200" height="64" rx="12" />
+            <text x="400" y="186" class="t-name">sync</text>
+            <text x="400" y="206" class="t-desc">SyncService: the entry point</text>
+          </g>
+          <g class="node" style="--o:2">
+            <rect x="50" y="300" width="200" height="64" rx="12" />
+            <text x="150" y="328" class="t-name">scraper</text>
+            <text x="150" y="348" class="t-desc">portal + public web</text>
+          </g>
+          <g class="node" style="--o:3">
+            <rect x="300" y="300" width="200" height="64" rx="12" />
+            <text x="400" y="328" class="t-name">captcha</text>
+            <text x="400" y="348" class="t-desc">on-device ONNX OCR</text>
+          </g>
+          <g class="node" style="--o:4">
+            <rect x="550" y="300" width="200" height="64" rx="12" />
+            <text x="650" y="328" class="t-name">storage</text>
+            <text x="650" y="348" class="t-desc">session + cache</text>
+          </g>
+          <g class="node n-base" style="--o:5">
+            <rect x="300" y="440" width="200" height="64" rx="12" />
+            <text x="400" y="468" class="t-name">domain</text>
+            <text x="400" y="488" class="t-desc">types · traits · errors</text>
+          </g>
+        </svg>
+
+        <ul class="arch-notes">
+          <li class="reveal" data-anim="build" style="--i:0"><b>domain</b> has no I/O: pure types, traits and <code>DomainError</code>.</li>
+          <li class="reveal" data-anim="build" style="--i:1"><b>scraper</b> and <b>storage</b> never depend on each other.</li>
+          <li class="reveal" data-anim="build" style="--i:2">Only <b>sync</b> wires concrete sources together.</li>
+          <li class="reveal" data-anim="build" style="--i:3">Your app imports <b>one crate</b> and stays in charge of the UI.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CODE ============ -->
+    <section id="code" class="section">
+      <header class="sec-head">
+        <p class="sec-tag reveal" data-anim="type">// 04 · quick start</p>
+        <h2 class="reveal" data-anim="build">Log in. Sync. <span class="hl">Render it your way.</span></h2>
+      </header>
+
+      <div class="grid code-grid">
+        <div class="term reveal" data-anim="rise">
+          <div class="term-bar"><i></i><i></i><i></i><span>Cargo.toml</span></div>
+<pre class="term-body code" data-typecode><span class="c-sec">[dependencies]</span>
+<span class="c-key">sync</span>  = { <span class="c-key">git</span> = <span class="c-str">"https://github.com/Opennet-sastra/project-opensource"</span> }
+<span class="c-key">tokio</span> = { <span class="c-key">version</span> = <span class="c-str">"1"</span>, <span class="c-key">features</span> = [<span class="c-str">"rt-multi-thread"</span>, <span class="c-str">"macros"</span>] }</pre>
+        </div>
+
+        <div class="term reveal" data-anim="rise" style="--i:1">
+          <div class="term-bar"><i></i><i></i><i></i><span>src/main.rs</span><button class="copy" data-copy="main-rs">copy</button></div>
+<pre class="term-body code" id="main-rs" data-typecode><span class="c-kw">use</span> sync::{<span class="c-ty">Credentials</span>, <span class="c-ty">DomainError</span>, <span class="c-ty">SyncService</span>};
+
+<span class="c-attr">#[tokio::main]</span>
+<span class="c-kw">async fn</span> <span class="c-fn">main</span>() -> <span class="c-ty">Result</span>&lt;(), <span class="c-ty">DomainError</span>&gt; {
+    <span class="c-kw">let</span> svc = <span class="c-ty">SyncService</span>::<span class="c-fn">default</span>();
+
+    <span class="c-com">// 1. Solve the captcha on-device. No server involved.</span>
+    <span class="c-kw">let</span> captcha = svc.<span class="c-fn">fetch_captcha</span>().<span class="c-kw">await</span>?;
+    <span class="c-kw">let</span> code = svc.<span class="c-fn">try_solve_captcha</span>(&amp;captcha.data_uri)
+        .<span class="c-fn">unwrap_or_else</span>(|| <span class="c-fn">ask_user</span>(&amp;captcha.data_uri));
+
+    <span class="c-com">// 2. Log in and scrape everything into local storage.</span>
+    <span class="c-kw">let</span> creds = <span class="c-ty">Credentials</span> {
+        reg_number: <span class="c-str">"123456789"</span>.<span class="c-fn">into</span>(),
+        password:   <span class="c-str">"••••••••"</span>.<span class="c-fn">into</span>(),
+    };
+    svc.<span class="c-fn">login_and_sync</span>(&amp;creds, &amp;code, &amp;captcha.session_id).<span class="c-kw">await</span>?;
+
+    <span class="c-com">// 3. Read the cached data and render it however you like.</span>
+    <span class="c-kw">for</span> s <span class="c-kw">in</span> &amp;svc.<span class="c-fn">storage</span>().<span class="c-fn">get_portal_data</span>().attendance {
+        <span class="c-mac">println!</span>(<span class="c-str">"{:&lt;10} {:&gt;3}%"</span>, s.code, s.percentage);
+    }
+    <span class="c-ty">Ok</span>(())
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROADMAP ============ -->
+    <section id="roadmap" class="section">
+      <header class="sec-head">
+        <p class="sec-tag reveal" data-anim="type">// 05 · roadmap</p>
+        <h2 class="reveal" data-anim="build"><code class="hl">git log --graph</code> of what's next.</h2>
+      </header>
+
+      <div class="gitlog" id="gitlog">
+        <div class="phase reveal" data-anim="build">
+          <span class="branch">main</span>
+          <h3>Phase 1 · Land the current work</h3>
+        </div>
+        <ul class="commits">
+          <li class="done">Rebuild the dev branch as clean commits on <code>main</code></li>
+          <li class="done">Captcha OCR is on-device only; HTTP fallback removed</li>
+          <li class="done">TLS certificate verification re-enabled everywhere</li>
+          <li class="done">Public scraper fixture tests wired up</li>
+          <li>Merge <code>core/initial</code> → <code>main</code></li>
+        </ul>
+
+        <div class="phase reveal" data-anim="build">
+          <span class="branch b2">core</span>
+          <h3>Phase 2 · Finish the core</h3>
+        </div>
+        <ul class="commits">
+          <li class="done">Typed <code>DomainError</code> instead of <code>Result&lt;_, String&gt;</code></li>
+          <li class="done">Log through the <code>log</code> facade</li>
+          <li class="done">Redact passwords &amp; cookies from <code>Debug</code></li>
+          <li>Public-site TLS via <code>native-tls</code></li>
+          <li>Partial results with per-section errors</li>
+          <li>Ship ONNX Runtime on phones (or try <code>tract</code>)</li>
+          <li>Persistent, encrypted on-device storage</li>
+          <li>Tag <code>v0.1.0</code> 🎉</li>
+        </ul>
+
+        <div class="phase reveal" data-anim="build">
+          <span class="branch b3">app</span>
+          <h3>Phase 3 · Distribution app</h3>
+        </div>
+        <ul class="commits">
+          <li>Separate app repo depending on core through a git tag</li>
+          <li>Split the Dioxus UI into components &amp; views</li>
+          <li>Bring back the offline campus map 🗺️</li>
+          <li>Android &amp; desktop release builds</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ TASKS ============ -->
+    <section id="tasks" class="section">
+      <header class="sec-head">
+        <p class="sec-tag reveal" data-anim="type">// 06 · open tasks</p>
+        <h2 class="reveal" data-anim="build">Pick one. <span class="hl">Ship it.</span></h2>
+        <p class="sec-lead reveal" data-anim="build">Every open item is written up as an assignable task with context and acceptance criteria.</p>
+      </header>
+
+      <div class="grid issues" id="issues"><!-- filled by script.js --></div>
+    </section>
+
+    <!-- ============ CONTRIBUTE ============ -->
+    <section id="contribute" class="section">
+      <header class="sec-head">
+        <p class="sec-tag reveal" data-anim="type">// 07 · contribute</p>
+        <h2 class="reveal" data-anim="build">Your square goes <span class="hl">here</span>.</h2>
+      </header>
+
+      <div class="heatmap reveal" data-anim="rise" id="heatmap" aria-hidden="true"></div>
+
+      <ol class="steps">
+        <li class="reveal" data-anim="rise" style="--i:0">
+          <span class="step-n">01</span>
+          <h3>Pick a task</h3>
+          <code>docs/tasks/*.md</code>
+        </li>
+        <li class="reveal" data-anim="rise" style="--i:1">
+          <span class="step-n">02</span>
+          <h3>Branch &amp; build</h3>
+          <code>git checkout -b feat/your-thing</code>
+        </li>
+        <li class="reveal" data-anim="rise" style="--i:2">
+          <span class="step-n">03</span>
+          <h3>Pass the gate</h3>
+          <code>just check</code>
+        </li>
+        <li class="reveal" data-anim="rise" style="--i:3">
+          <span class="step-n">04</span>
+          <h3>Open a PR</h3>
+          <code>feat: · fix: · docs:</code>
+        </li>
+      </ol>
+
+      <p class="warn reveal" data-anim="build">
+        ⚠️ Never commit credentials, session cookies or real student data, including in test fixtures.
+      </p>
+    </section>
+
+    <!-- ============ DOWNLOAD / STORE ============ -->
+    <section id="download" class="section store">
+      <header class="sec-head">
+        <p class="sec-tag reveal" data-anim="type">// 08 · download</p>
+        <h2 class="reveal" data-anim="build">Get the app. <span class="hl">No store needed.</span></h2>
+        <p class="sec-lead reveal" data-anim="build">
+          Official builds come straight from GitHub Releases, built by CI from the public source.
+          What you download is exactly what's in the repo.
+        </p>
+      </header>
+
+      <div class="store-grid">
+        <!-- app listing -->
+        <div class="listing reveal" data-anim="rise">
+          <div class="listing-head">
+            <div class="app-icon" aria-hidden="true"><span>{</span>o<span>}</span></div>
+            <div>
+              <h3>opennet</h3>
+              <p class="muted">Opennet SASTRA · open source</p>
+              <div class="listing-tags">
+                <span class="tag-ver" id="rel-version">v0.1.0-alpha</span>
+                <span class="tag-free">free · no ads</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="listing-meta">
+            <div><b>0</b><span>trackers</span></div>
+            <div><b>0</b><span>servers</span></div>
+            <div><b id="rel-date">soon</b><span>released</span></div>
+            <div><b>MIT</b><span>/ Apache-2.0</span></div>
+          </div>
+
+          <div class="recommend" id="recommend"><!-- filled by script.js --></div>
+
+          <div class="platforms" id="platforms"><!-- filled by script.js --></div>
+
+          <div class="store-links">
+            <a id="all-releases" href="#" target="_blank" rel="noopener">all releases &amp; changelog →</a>
+            <a href="https://github.com/Opennet-sastra/project-opensource/blob/main/SECURITY.md" target="_blank" rel="noopener">verify checksums →</a>
+          </div>
+        </div>
+
+        <!-- phone mockup -->
+        <div class="phone-wrap reveal" data-anim="rise" style="--i:1">
+          <div class="phone" aria-hidden="true">
+            <div class="notch"></div>
+            <div class="screen">
+              <div class="app-bar">
+                <span>Good morning 👋</span>
+                <span class="sync-dot">synced</span>
+              </div>
+              <div class="overall">
+                <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring" style="--v:.86"/></svg>
+                <div><b>86%</b><small>overall attendance</small></div>
+              </div>
+              <ul class="subjects">
+                <li style="--v:92%"><span>Data Structures</span><b>92%</b><i></i></li>
+                <li style="--v:84%"><span>Operating Systems</span><b>84%</b><i></i></li>
+                <li style="--v:78%" class="low"><span>Computer Networks</span><b>78%</b><i></i></li>
+                <li style="--v:95%"><span>DBMS</span><b>95%</b><i></i></li>
+              </ul>
+              <div class="next-exam">📅 Next CIA in <b>4 days</b></div>
+            </div>
+          </div>
+          <p class="mock-note muted">illustrative preview · sample data</p>
+        </div>
+      </div>
+
+      <!-- how to install the APK -->
+      <div class="install reveal" data-anim="rise">
+        <h3><span class="t-prompt">$</span> how to install on Android</h3>
+        <ol>
+          <li><b>Download</b> the <code>.apk</code> above.</li>
+          <li><b>Open it</b>. If Android asks, allow <em>Install unknown apps</em> for your browser.</li>
+          <li><b>Install</b> and log in with your portal credentials. They stay on your phone.</li>
+        </ol>
+        <p class="muted">Android may warn that the app isn't from the Play Store. That's expected for open-source builds. You can check the source yourself.</p>
+      </div>
+    </section>
+
+    <!-- ============ SPONSOR ============ -->
+    <section id="sponsor" class="section sponsor">
+      <header class="sec-head">
+        <p class="sec-tag reveal" data-anim="type">// 09 · sponsor</p>
+        <h2 class="reveal" data-anim="build">Free forever. <span class="hl-love">Powered by chai.</span></h2>
+        <p class="sec-lead reveal" data-anim="build">
+          No ads. No tracking. No selling your data. That's the promise, and it also means
+          <b>opennet makes zero money</b>. It's built by students in late nights between labs and exams.
+          If it ever saved you from a captcha at 8:59 AM, consider buying the team a chai.
+        </p>
+      </header>
+
+      <div class="sponsor-grid">
+        <!-- left: where the money goes -->
+        <div class="spend reveal" data-anim="rise">
+          <h3><span class="t-prompt">$</span> cat where-it-goes.toml</h3>
+          <ul class="spend-list">
+            <!-- EDIT: change these to your real costs -->
+            <li style="--w:35%"><span>📱 Real Android devices for testing</span><b>35%</b><i></i></li>
+            <li style="--w:25%"><span>🏪 Play Store developer account</span><b>25%</b><i></i></li>
+            <li style="--w:20%"><span>🌐 Domain &amp; hosting for this site</span><b>20%</b><i></i></li>
+            <li style="--w:20%"><span>☕ Chai for late-night debugging</span><b>20%</b><i></i></li>
+          </ul>
+
+          <div class="goal">
+            <div class="goal-top">
+              <span>monthly goal</span>
+              <span><b id="goal-raised">₹0</b> / <span id="goal-target">₹0</span></span>
+            </div>
+            <div class="goal-bar"><span id="goal-fill"></span></div>
+            <p class="goal-note" id="goal-note"></p>
+          </div>
+
+          <p class="promise">✓ Every rupee goes back into the project. We'll publish what it was spent on.</p>
+        </div>
+
+        <!-- right: donation card -->
+        <div class="donate reveal" data-anim="rise" style="--i:1">
+          <div class="donate-glow" aria-hidden="true"></div>
+          <h3>Choose your impact</h3>
+          <div class="tiers" id="tiers" role="radiogroup" aria-label="Donation amount"><!-- filled by script.js --></div>
+
+          <label class="custom">
+            <span>₹</span>
+            <input id="custom-amt" type="number" min="1" inputmode="numeric" placeholder="or enter any amount" />
+          </label>
+
+          <div class="impact" id="impact" aria-live="polite"></div>
+
+          <button class="btn btn-donate" id="donate-btn">
+            <span class="heart">♥</span> Sponsor <b id="donate-amt">₹149</b> via UPI
+          </button>
+          <p class="donate-small muted">GPay · PhonePe · Paytm · any UPI app · no account needed</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- donation modal -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-card">
+        <button class="modal-x" id="modal-x" aria-label="Close">×</button>
+        <p class="sec-tag">// thank you 💚</p>
+        <h3 id="modal-title">Send <span id="modal-amt">₹149</span> to opennet</h3>
+        <div class="qr" id="qr">
+          <!-- EDIT: drop your UPI QR image next to index.html as upi-qr.png -->
+          <img id="qr-img" alt="UPI QR code" />
+          <div class="qr-fallback">QR code<br /><small>coming soon</small></div>
+        </div>
+        <p class="muted scan-hint">Scan with any UPI app</p>
+        <div class="upi-row">
+          <code id="upi-id">your-upi-id@bank</code>
+          <button class="copy" id="copy-upi">copy</button>
+        </div>
+        <a class="btn btn-primary btn-block" id="upi-link" href="#">Open UPI app →</a>
+        <p class="donate-small muted">On a phone this opens your UPI app with the amount filled in.</p>
+      </div>
+    </div>
+
+    <!-- ============ SHELL ============ -->
+    <section class="section shell-sec">
+      <header class="sec-head">
+        <p class="sec-tag reveal" data-anim="type">// 10 · try it</p>
+        <h2 class="reveal" data-anim="build">Still scrolling? Type <code class="hl">help</code>.</h2>
+      </header>
+      <div class="term shell reveal" data-anim="rise" id="shell">
+        <div class="term-bar"><i></i><i></i><i></i><span>opennet-shell</span></div>
+        <div class="term-body" id="shell-out">
+          <div class="muted">opennet-shell v0.1.0-alpha. Type 'help' to list commands.</div>
+        </div>
+        <label class="shell-line">
+          <span class="prompt">guest@opennet:~$</span>
+          <input id="shell-in" autocomplete="off" spellcheck="false" aria-label="shell input" />
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo-brace">{</span>opennet<span class="logo-brace">}</span></a>
+        <p class="muted">Open-source Rust core for SASTRA student apps.<br />Dual-licensed under MIT or Apache-2.0.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/Opennet-sastra/project-opensource" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Opennet-sastra/project-opensource/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+        <a href="https://github.com/Opennet-sastra/project-opensource/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        <a href="https://github.com/Opennet-sastra/project-opensource/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+      </div>
+    </div>
+    <p class="disclaimer">
+      opennet is an independent community project. It is not affiliated with, endorsed by or supported by
+      SASTRA Deemed University. It only accesses data you can already see with your own login.
+    </p>
+    <p class="foot-sig muted">made with 🦀 and ☕ by students · <span id="year"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
