@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy · opennet</title>
+  <meta name="description" content="How the opennet app handles your data: portal data stays on your phone; Google sign-in shares only your name, email and photo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090d; --surface: #11161e; --line: #222b38; --text: #e6edf3;
+      --muted: #8b97a7; --green: #3fb950; --green-2: #7ee787;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --sans: "Space Grotesk", system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); }
+    header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; padding-bottom: 8px; }
+    .logo { font: 700 18px var(--mono); color: var(--text); text-decoration: none; }
+    .logo b { color: var(--green); font-weight: 700; }
+    header nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 15px; }
+    header nav a:hover { color: var(--text); }
+    h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.15; margin: 32px 0 8px; }
+    h2 { font-size: 22px; margin: 40px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+    h3 { font-size: 18px; margin: 24px 0 4px; }
+    p, li { color: #c9d4df; }
+    a { color: var(--green-2); }
+    ul { padding-left: 22px; }
+    li { margin: 6px 0; }
+    .muted { color: var(--muted); font-size: 15px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 20px 0; }
+    .card p { margin: 6px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { color: var(--text); font-weight: 600; }
+    td { color: #c9d4df; }
+    code { font: 14px var(--mono); background: var(--surface); padding: 1px 6px; border-radius: 6px; }
+    footer { margin-top: 56px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--line); }
+    @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border: none; padding: 4px 0; } tr { border-bottom: 1px solid var(--line); padding: 10px 0; } td:first-child { font-weight: 600; color: var(--text); } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo"><b>{</b>opennet<b>}</b></a>
+    <nav><a href="/">Home</a><a href="https://github.com/Opennet-sastra/opennet" rel="noopener">GitHub</a></nav>
+  </header>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="muted">For the opennet app (Android and desktop). Last updated: 5 December 2026.</p>
+
+    <div class="card">
+      <p><strong>In short:</strong> your SASTRA portal data (attendance, marks, grades, timetable, fees, profile) and your portal password stay on your phone. We have no server that receives them and no database that stores them.</p>
+      <p>The only things that reach our servers are what you need for optional features: your Google name, email and photo when you sign in with Google, the friends you add, and, only if you share your location with friends, a campus zone name such as "library". We never sell data, show ads or track you.</p>
+    </div>
+
+    <p>opennet is a free, open-source student app built by the Opennet-sastra community. It is an independent project, not affiliated with or endorsed by SASTRA Deemed University. Its source code is public at <a href="https://github.com/Opennet-sastra/opennet" rel="noopener">github.com/Opennet-sastra/opennet</a>, so anyone can check what this policy says.</p>
+
+    <h2>1. Data that stays on your phone</h2>
+    <p>The app logs in to SASTRA's own student and parent portals directly from your phone and keeps what it reads in local storage on your device:</p>
+    <ul>
+      <li>Your register number and portal password, kept encrypted in your device's secure storage (Android Keystore / the operating system's credential store) and sent only to SASTRA's portal when the app logs in.</li>
+      <li>Portal data: profile, attendance, internal marks, grades and CGPA, exam schedule, timetable, fees and hostel records.</li>
+      <li>The details you enter: hosteller or day scholar, gender (used to pick your mess menu) and date of birth (stored encrypted; used only to log in to SASTRA's parent portal).</li>
+      <li>Friends' timetables you add with a friend's register number and date of birth. These are fetched from SASTRA's parent portal and kept only on your phone.</li>
+      <li>Settings such as theme, your lab batch and update preferences.</li>
+    </ul>
+    <p>None of this is sent to us or to any third party. Signing out of an account, or uninstalling the app, deletes it from your phone.</p>
+
+    <h2>2. Data we receive (optional features)</h2>
+    <p>Some features need a small online service. We use <a href="https://supabase.com" rel="noopener">Supabase</a> as our hosting and database provider. You can use the rest of the app without signing in with Google.</p>
+    <table>
+      <thead><tr><th>Data</th><th>When</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Google account: name, email address, profile photo and Google account ID</td><td>When you choose "Continue with Google"</td><td>To create your opennet account and let friends recognise you. Only your name and photo are shown to friends you add.</td></tr>
+        <tr><td>Friend list and invite codes</td><td>When you add a friend</td><td>To connect you with friends. Invite codes expire after 24 hours.</td></tr>
+        <tr><td>Campus zone (e.g. "library", "hostel")</td><td>Only if you turn on location sharing with friends</td><td>To show your friends which part of campus you are in. Only the zone name is sent, never GPS coordinates. Friends stop seeing it after 30 minutes without an update. Ghost mode stops sending it entirely.</td></tr>
+      </tbody>
+    </table>
+    <p>The app also downloads public data that needs no personal information: the academic calendar and mess menu (from our Supabase project), SASTRA's public website pages (updates, faculty directory, curriculum) and, once a day if enabled, the list of new app releases from GitHub. Like any internet request, these services can see your IP address.</p>
+
+    <h2>3. Google user data</h2>
+    <p>When you sign in with Google, opennet requests only the basic scopes <code>openid</code>, <code>email</code> and <code>profile</code>. We use this data only to sign you in, show your name and photo to friends you choose, and keep your account working. We do not use Google user data for advertising, do not sell it, do not transfer it to anyone except our hosting provider (Supabase) to run the service, and do not use it to train any AI or machine-learning model.</p>
+    <p>opennet's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h2>4. How we protect it</h2>
+    <ul>
+      <li>All network traffic uses HTTPS.</li>
+      <li>Our database uses row-level security: you can read only your own profile and your friends' names, photos and current zone, never anyone else's.</li>
+      <li>Passwords, your date of birth and your sign-in session are stored encrypted on your device.</li>
+    </ul>
+
+    <h2>5. Sharing</h2>
+    <p>We do not sell, rent or trade personal data. We share it only with Supabase, which stores it for us, and with the friends you add (your name, photo and, if you share it, your campus zone). We would disclose data only if required by law.</p>
+
+    <h2>6. Keeping and deleting your data</h2>
+    <ul>
+      <li>Your opennet account data is kept until you ask us to delete it.</li>
+      <li>Removing a friend removes that friendship. Unused invite codes expire after 24 hours.</li>
+      <li>To delete your opennet account and everything stored about you on our servers, <a href="https://github.com/Opennet-sastra/opennet/issues/new?title=Delete%20my%20opennet%20account" rel="noopener">open a request on GitHub</a> with the email you signed in with. We delete it within 30 days. You can also revoke opennet's access at any time from your Google account's <a href="https://myaccount.google.com/connections" rel="noopener">third-party connections</a> page.</li>
+      <li>Data on your phone is removed when you sign out or uninstall the app.</li>
+    </ul>
+
+    <h2>7. Children</h2>
+    <p>opennet is made for SASTRA university students and is not directed at children under 13.</p>
+
+    <h2>8. Changes</h2>
+    <p>If this policy changes, we will update the date at the top of this page and describe the change in the app's release notes.</p>
+
+    <h2>9. Contact</h2>
+    <p>Questions or requests: open an issue at <a href="https://github.com/Opennet-sastra/opennet/issues" rel="noopener">github.com/Opennet-sastra/opennet/issues</a>.</p>
+  </main>
+
+  <footer>
+    <p class="muted">opennet is an independent community project. It is not affiliated with, endorsed by or supported by SASTRA Deemed University. · <a href="/">Home</a></p>
+  </footer>
+</body>
+</html>
