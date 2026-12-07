@@ -10,19 +10,19 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   /* =========================================================
      RELEASES CONFIG: edit when you publish GitHub Releases.
-     Links use /releases/latest/download/<file>, which GitHub
-     redirects to the newest asset with that exact filename,
-     so the browser starts the download straight away.
+     Links use /releases/download/<tag>/<file>; {v} in a file
+     name is replaced with the tag. With fetchLatest on, the
+     tag is read from the GitHub API so links follow new releases.
      ========================================================= */
   const RELEASES = {
-    repo: "Opennet-sastra/project-opensource", // EDIT: the repo that holds the releases (e.g. the app repo)
-    version: "v0.1.0-alpha",                   // shown until fetchLatest fills it in
-    fetchLatest: false,                        // true = read version/date/sizes from the GitHub API
+    repo: "Opennet-sastra/opennet", // the app repo that holds the releases
+    version: "v0.1.5",              // fallback tag until fetchLatest fills in the newest one
+    fetchLatest: true,              // read version/date/sizes from the GitHub API
     assets: [
       // EDIT: `file` must match the asset name you upload to each release exactly.
-      { os: "android", name: "Android",  icon: "🤖", file: "opennet-android-arm64.apk", kind: "APK · arm64",       ready: true },
-      { os: "windows", name: "Windows",  icon: "🪟", file: "opennet-windows-x64.exe",   kind: "installer · x64",   ready: true },
-      { os: "linux",   name: "Linux",    icon: "🐧", file: "opennet-linux-x86_64.AppImage", kind: "AppImage · x64", ready: false },
+      { os: "android", name: "Android",  icon: "🤖", file: "opennet-{v}-android-arm64.apk",    kind: "APK · arm64",   ready: true },
+      { os: "windows", name: "Windows",  icon: "🪟", file: "opennet-{v}-windows-x86_64.zip",   kind: "zip · x64",     ready: true },
+      { os: "linux",   name: "Linux",    icon: "🐧", file: "opennet-{v}-linux-x86_64.tar.gz",  kind: "tar.gz · x64",  ready: true },
       { os: "mac",     name: "macOS",    icon: "🍎", file: "opennet-macos.dmg",         kind: "dmg · universal",   ready: false },
     ],
   };
@@ -144,16 +144,15 @@
 
   /* ---------- hero terminal ---------- */
   const HERO_SCRIPT = [
-    { cmd: "git clone https://github.com/Opennet-sastra/project-opensource" },
-    { out: '<span class="t-dim">Cloning into \'project-opensource\'... done.</span>' },
-    { cmd: "cargo run --example cli" },
-    { out: '<span class="t-dim">   Compiling</span> domain, scraper, captcha, storage, sync', wait: 500 },
-    { out: '<span class="t-cyan">→</span> fetching captcha ................ <span class="t-ok">ok</span>' },
-    { out: '<span class="t-cyan">→</span> solving on-device (ONNX) ........ <span class="t-hl">"x7k2p"</span> <span class="t-dim">12ms</span>' },
-    { out: '<span class="t-cyan">→</span> logging in ...................... <span class="t-ok">ok</span>' },
-    { out: '<span class="t-cyan">→</span> syncing portal data ............. <span class="t-ok">8 sections</span>' },
+    { cmd: "gh repo list Opennet-sastra" },
+    { out: '<span class="t-cyan">sastrakit</span>  <span class="t-dim">Rust core: portal login, on-device captcha</span>', wait: 400 },
+    { out: '<span class="t-cyan">opennet</span>    <span class="t-dim">the student app, built on sastrakit</span>' },
+    { out: '<span class="t-hl">your-idea</span>  <span class="t-dim">waiting for its first commit…</span>' },
     { out: "" },
-    { out: '<span class="t-ok">✓ done.</span> bytes sent to third parties: <span class="t-ok">0</span>' },
+    { cmd: "git log --format='%an' | sort -u | wc -l" },
+    { out: '<span class="t-ok">students, growing every semester</span>' },
+    { out: "" },
+    { out: '<span class="t-ok">✓</span> servers: <span class="t-ok">0</span> · trackers: <span class="t-ok">0</span> · open source: <span class="t-ok">100%</span>' },
   ];
 
   async function runHeroTerm() {
@@ -229,7 +228,7 @@
   function renderIssues() {
     const host = $("#issues");
     if (!host) return;
-    const base = "https://github.com/Opennet-sastra/project-opensource/blob/main/docs/tasks/";
+    const base = "https://github.com/Opennet-sastra/sastrakit/blob/main/docs/tasks/";
     host.innerHTML = TASKS.map((t, i) => `
       <a class="issue reveal" data-anim="rise" style="--i:${i % 3}" href="${base}${t.f}" target="_blank" rel="noopener">
         <div class="issue-top">
@@ -368,7 +367,7 @@
     contribute: () => "1. pick a task in docs/tasks/\n2. git checkout -b feat/your-thing\n3. just check\n4. open a PR with a conventional commit title",
     tasks: () => TASKS.map((t) => `#${t.n}  ${t.t}`).join("\n"),
     license: () => "MIT OR Apache-2.0, at your option.",
-    github: () => { open("https://github.com/Opennet-sastra/project-opensource", "_blank", "noopener"); return "opening github…"; },
+    github: () => { open("https://github.com/Opennet-sastra", "_blank", "noopener"); return "opening github…"; },
     sponsor: () => { setTimeout(() => $("#sponsor").scrollIntoView({ behavior: "smooth" }), 400); return `💚 taking you to the sponsor section…\nUPI: <span class="t-ok">${SPONSOR.upiId}</span>`; },
     download: () => RELEASES.assets.map((a) => `${a.icon} ${a.name.padEnd(8)} ${a.ready ? `<a href="${assetUrl(a.file)}" style="color:var(--green-2)">${a.file}</a>` : '<span class="t-dim">coming soon</span>'}`).join("\n"),
     ls: () => "crates/  docs/  fixtures/  models/  README.md  LICENSE  justfile",
@@ -429,7 +428,8 @@
 
   /* ---------- download / store ---------- */
   const DL_SVG = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7.25 1.75a.75.75 0 011.5 0v7.19l2.22-2.22a.75.75 0 111.06 1.06l-3.5 3.5a.75.75 0 01-1.06 0l-3.5-3.5a.75.75 0 111.06-1.06l2.22 2.22V1.75zM2.75 12.5a.75.75 0 000 1.5h10.5a.75.75 0 000-1.5H2.75z"/></svg>';
-  const assetUrl = (file) => `https://github.com/${RELEASES.repo}/releases/latest/download/${file}`;
+  const fileName = (a) => a.file.replace("{v}", RELEASES.version);
+  const assetUrl = (a) => `https://github.com/${RELEASES.repo}/releases/download/${RELEASES.version}/${fileName(a)}`;
 
   function detectOS() {
     const ua = navigator.userAgent;
@@ -446,9 +446,9 @@
     if (!host) return;
     const mine = detectOS();
     host.innerHTML = RELEASES.assets.map((a) => {
-      const meta = `${a.kind}${sizes[a.file] ? " · " + sizes[a.file] : ""}`;
+      const meta = `${a.kind}${sizes[fileName(a)] ? " · " + sizes[fileName(a)] : ""}`;
       return a.ready
-        ? `<a class="plat${a.os === mine ? " mine" : ""}" href="${assetUrl(a.file)}" rel="noopener" data-file="${a.file}">
+        ? `<a class="plat${a.os === mine ? " mine" : ""}" href="${assetUrl(a)}" rel="noopener" data-file="${fileName(a)}">
              <span class="plat-ico">${a.icon}</span>
              <span class="plat-info"><b>${a.name}</b><small>${meta}</small></span>
              <span class="plat-dl">${DL_SVG}</span>
@@ -466,8 +466,8 @@
       rec.innerHTML = `<p>📱 No iPhone build yet.<small>Want to help bring opennet to iOS?</small></p>
         <a class="btn btn-ghost btn-sm" href="#tasks">see open tasks →</a>`;
     } else if (pick && pick.ready) {
-      rec.innerHTML = `<p>Looks like you're on <b>${pick.name}</b>.<small>${pick.file}</small></p>
-        <a class="btn btn-primary btn-sm" href="${assetUrl(pick.file)}" rel="noopener">${DL_SVG} Download for ${pick.name}</a>`;
+      rec.innerHTML = `<p>Looks like you're on <b>${pick.name}</b>.<small>${fileName(pick)}</small></p>
+        <a class="btn btn-primary btn-sm" href="${assetUrl(pick)}" rel="noopener">${DL_SVG} Download for ${pick.name}</a>`;
     } else {
       rec.innerHTML = "";
     }
@@ -493,7 +493,7 @@
 
   // little celebration when a download starts
   document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href*="/releases/latest/download/"]');
+    const a = e.target.closest('a[href*="/releases/download/"]');
     if (a) crabRain();
   });
 
