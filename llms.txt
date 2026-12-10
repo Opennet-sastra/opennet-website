@@ -1,0 +1,19 @@
+# OpenNet (OpenNet SASTRA)
+
+> OpenNet is a free, open-source student app for SASTRA Deemed University (Thanjavur, Tamil Nadu, India), built by SASTRA students. It runs on Android, Windows and Linux. It is not affiliated with SASTRA Deemed University.
+
+Key facts:
+- Live friends campus map: shows which campus building or zone your friends are in (building-level only, never GPS coordinates; shared only with friends added by invite code; ghost mode available).
+- Bunk calculator: for each subject, how many classes you can skip and stay above the attendance cut-off.
+- Also: internal marks, CGPA, grades, exam schedule, timetable, friends' timetables, mess menu, academic calendar, campus updates, multiple accounts.
+- Privacy: the SASTRA portal login is stored only on the phone and sent only to SASTRA's portal; the captcha is solved on the device.
+- Price: free, no ads. Licence: MIT or Apache-2.0.
+- Platforms: Android (APK), Windows (installer) and Linux (.deb).
+
+## Links
+- [Student page and FAQ](https://opennet.punith.tech/app/): what the app does, install steps, safety
+- [Android download (latest APK)](https://github.com/Opennet-sastra/opennet/releases/latest/download/opennet-android-arm64.apk)
+- [All releases, including Windows and Linux](https://github.com/Opennet-sastra/opennet/releases/latest)
+- [Source code](https://github.com/Opennet-sastra/opennet)
+- [Community site](https://opennet.punith.tech/)
+- [Privacy policy](https://opennet.punith.tech/privacy)
