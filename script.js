@@ -160,11 +160,122 @@
     });
   }
 
+  /* ---------- watch: chapter buttons jump the explainer video ---------- */
+  function setupVideo() {
+    const video = $("#explainer");
+    if (!video) return;
+    const btns = $$(".chapters [data-t]");
+    const times = btns.map((b) => Number(b.dataset.t));
+    const mark = () => {
+      let cur = -1;
+      times.forEach((t, i) => { if (video.currentTime >= t - 0.25) cur = i; });
+      btns.forEach((b, i) => b.setAttribute("aria-current", String(i === cur)));
+    };
+    btns.forEach((b) => b.addEventListener("click", () => {
+      video.currentTime = Number(b.dataset.t);
+      video.play().catch(() => {});
+    }));
+    video.addEventListener("timeupdate", mark);
+  }
+
+  /* ---------- join form: the "You?" card opens it, Web3Forms emails it ---------- */
+  function setupJoin() {
+    const dialog = $("#join");
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    const form = $("form", dialog);
+    const start = $(".join-start", dialog);
+    const done = $(".join-done", dialog);
+    const status = $(".join-status", dialog);
+    const send = $('button[type="submit"]', form);
+    const issues = "https://github.com/Opennet-sastra/opennet/issues/new";
+
+    const open = () => {
+      dialog.showModal();
+      document.body.classList.add("join-open");
+      setTimeout(() => $('input[name="name"]', form).focus(), 50);
+    };
+    const close = () => dialog.close();
+    dialog.addEventListener("close", () => {
+      document.body.classList.remove("join-open");
+      if (!done.hidden) {
+        form.reset();
+        done.hidden = true;
+        start.hidden = false;
+        status.textContent = "";
+      }
+    });
+    $$("[data-join]").forEach((b) => b.addEventListener("click", open));
+    $$("[data-close]", dialog).forEach((b) => b.addEventListener("click", close));
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) close(); });
+
+    const fail = (msg) => {
+      status.classList.add("is-error");
+      status.innerHTML = `${msg} You can also <a href="${issues}" target="_blank" rel="noopener">write to us on GitHub</a>.`;
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      status.classList.remove("is-error");
+      const name = form.elements.name;
+      const email = form.elements.email;
+      let bad = null;
+      [name, email].forEach((el) => {
+        const ok = el.value.trim() !== "" && el.checkValidity();
+        el.setAttribute("aria-invalid", String(!ok));
+        if (!ok && !bad) bad = el;
+      });
+      if (bad) {
+        status.classList.add("is-error");
+        status.textContent = bad === name ? "Please tell us your name." : "Please add an email we can reply to.";
+        bad.focus();
+        return;
+      }
+      const key = form.dataset.key;
+      if (!key) return fail("This form isn't connected yet.");
+
+      const interests = $$('input[name="interest"]:checked', form).map((c) => c.value);
+      const data = {
+        access_key: key,
+        subject: `opennet: ${name.value.trim()} wants to join`,
+        from_name: "opennet website",
+        replyto: email.value.trim(),
+        name: name.value.trim(),
+        email: email.value.trim(),
+        "year & branch": form.elements.year.value.trim() || "-",
+        github: form.elements.github.value.trim() || "-",
+        "wants to help with": interests.join(", ") || "-",
+        message: form.elements.message.value.trim() || "-",
+      };
+      send.disabled = true;
+      status.textContent = "Sending…";
+      try {
+        // plain form data, no custom headers: a "simple" request, so there's no CORS preflight
+        const body = new FormData();
+        Object.entries(data).forEach(([k, v]) => body.append(k, String(v)));
+        if (form.elements.botcheck.checked) body.append("botcheck", "on"); // only bots tick the hidden box
+        const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.success) throw new Error(out.message || res.status);
+        $("[data-join-name]", dialog).textContent = data.name.split(/\s+/)[0];
+        start.hidden = true;
+        done.hidden = false;
+        status.textContent = "";
+      } catch (err) {
+        fail("Couldn't send that just now.");
+      } finally {
+        send.disabled = false;
+      }
+    });
+    ["name", "email"].forEach((n) => form.elements[n].addEventListener("input", (e) => e.target.removeAttribute("aria-invalid")));
+  }
+
   setupNav();
   setupDownloads();
   setupReveal();
   setupHero();
   setupShare();
+  setupVideo();
+  setupJoin();
   loadRelease();
   loadStars();
 })();

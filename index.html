@@ -43,6 +43,7 @@
       <a href="/app/">For students</a>
       <a href="#features">Features</a>
       <a href="#privacy">Privacy</a>
+      <a href="#watch">Watch</a>
       <a href="#community">Community</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/Opennet-sastra" target="_blank" rel="noopener">GitHub</a>
@@ -208,6 +209,44 @@
       </div>
     </section>
 
+    <!-- ============ WATCH ============ -->
+    <!--
+      The explainer video (assets/media/opennet-explainer.mp4, the web copy
+      from the opennet-video project). Each chapter button's data-t is the
+      chapter's start in seconds (opennet-video/src/sync.json).
+    -->
+    <section id="watch" class="section">
+      <header class="sec-head">
+        <p class="eyebrow reveal">Watch</p>
+        <h2 class="reveal">How opennet <em>actually</em> works.</h2>
+        <p class="sec-lead reveal">A nine-minute tour of the app and the thinking behind it: privacy by design, the Rust architecture, and how you can be part of it.</p>
+      </header>
+
+      <div class="watch reveal">
+        <div class="watch-video">
+          <video id="explainer" controls playsinline preload="metadata" poster="assets/media/explainer-poster.jpg" width="1920" height="1080">
+            <source src="assets/media/opennet-explainer.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="chapters-wrap">
+          <nav class="chapters" aria-label="Video chapters">
+            <p class="chapters-h">Chapters</p>
+            <ol>
+              <li><button type="button" data-t="13.72"><span>0:13</span>The problem with the portal</button></li>
+              <li><button type="button" data-t="70.76"><span>1:10</span>What opennet does</button></li>
+              <li><button type="button" data-t="128.24"><span>2:08</span>Privacy is the architecture</button></li>
+              <li><button type="button" data-t="197.64"><span>3:17</span>Four pieces, one job each</button></li>
+              <li><button type="button" data-t="287.29"><span>4:47</span>Scraping that doesn't lie</button></li>
+              <li><button type="button" data-t="339.69"><span>5:39</span>Every feature, same shape</button></li>
+              <li><button type="button" data-t="392.84"><span>6:32</span>The design system</button></li>
+              <li><button type="button" data-t="421.49"><span>7:01</span>Campus map &amp; background jobs</button></li>
+              <li><button type="button" data-t="471.58"><span>7:51</span>Open source, open invitation</button></li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ COMMUNITY ============ -->
     <section id="community" class="section">
       <header class="sec-head">
@@ -263,15 +302,15 @@
           </div>
         </article>
 
-        <a class="member member-join reveal" href="https://github.com/Opennet-sastra" target="_blank" rel="noopener" style="--tint: var(--paper-2); --tilt: 2deg">
-          <div class="member-photo"><span class="join-plus" aria-hidden="true">+</span></div>
-          <div class="member-body">
+        <button class="member member-join reveal" type="button" data-join aria-haspopup="dialog" style="--tint: var(--paper-2); --tilt: 2deg">
+          <span class="member-photo"><span class="join-plus" aria-hidden="true">+</span></span>
+          <span class="member-body">
             <span class="member-role">Open seat</span>
-            <h3>You?</h3>
-            <p>Design, Rust, testing, writing or just ideas. First-time contributors are very welcome.</p>
-            <span class="member-gh">Join on GitHub →</span>
-          </div>
-        </a>
+            <span class="member-name">You?</span>
+            <span class="member-text">Design, Rust, testing, writing or just ideas. First-time contributors are very welcome.</span>
+            <span class="member-gh">Say hi →</span>
+          </span>
+        </button>
       </div>
 
       <!-- projects -->
@@ -415,6 +454,55 @@
     </p>
     <p class="footer-sig">Made by students at SASTRA · <span id="year">2026</span></p>
   </footer>
+
+  <!-- ============ JOIN FORM ============ -->
+  <!--
+    Sends an email to the maintainer through Web3Forms (web3forms.com).
+    data-key is the Web3Forms access key: it is meant to be public, it only
+    lets this form send mail to the inbox it was created for.
+  -->
+  <dialog class="join-dialog" id="join" aria-labelledby="join-title">
+    <form class="join-form" data-key="c67cf59a-66ce-41d8-9829-2ce6cf6f14f4" novalidate>
+      <button class="join-close" type="button" data-close aria-label="Close">×</button>
+      <div class="join-start">
+        <p class="eyebrow">Open seat</p>
+        <h2 id="join-title">Come build <em>with</em> us.</h2>
+        <p class="join-lead">Tell us a little about yourself. It goes straight to our inbox and we'll reply within a few days. No interviews, no experience needed.</p>
+
+        <div class="join-grid">
+          <label class="field"><span>Name</span><input name="name" autocomplete="name" required maxlength="80" /></label>
+          <label class="field"><span>Email <small>so we can reply</small></span><input name="email" type="email" autocomplete="email" required maxlength="120" /></label>
+          <label class="field"><span>Year &amp; branch <small>optional</small></span><input name="year" placeholder="e.g. 2nd year CSE" maxlength="60" /></label>
+          <label class="field"><span>GitHub <small>optional</small></span><input name="github" placeholder="username" maxlength="60" autocapitalize="off" spellcheck="false" /></label>
+        </div>
+
+        <fieldset class="join-pick">
+          <legend>What would you like to do?</legend>
+          <label><input type="checkbox" name="interest" value="Code (Rust)" /><span>Code (Rust)</span></label>
+          <label><input type="checkbox" name="interest" value="Design" /><span>Design</span></label>
+          <label><input type="checkbox" name="interest" value="Testing" /><span>Testing</span></label>
+          <label><input type="checkbox" name="interest" value="Docs &amp; writing" /><span>Docs &amp; writing</span></label>
+          <label><input type="checkbox" name="interest" value="Mapping the campus" /><span>Mapping the campus</span></label>
+          <label><input type="checkbox" name="interest" value="Ideas &amp; feedback" /><span>Ideas &amp; feedback</span></label>
+        </fieldset>
+
+        <label class="field"><span>Anything else? <small>optional</small></span><textarea name="message" rows="3" maxlength="2000" placeholder="An idea, a bug you noticed, what you'd love to build…"></textarea></label>
+        <input class="join-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="join-foot">
+          <button class="btn btn-primary" type="submit">Send</button>
+          <p class="join-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="join-note">Sent by email through Web3Forms. We only use it to reply to you.</p>
+      </div>
+      <div class="join-done" hidden>
+        <span class="join-tick" aria-hidden="true">✓</span>
+        <h2>Thanks, <span data-join-name>friend</span>!</h2>
+        <p class="join-lead">Your message is in our inbox. We'll get back to you soon. Meanwhile, the code is on <a href="https://github.com/Opennet-sastra" target="_blank" rel="noopener">GitHub</a>.</p>
+        <button class="btn btn-dark" type="button" data-close>Close</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="script.js" defer></script>
 </body>
