@@ -12,7 +12,7 @@ Key facts:
 
 ## Links
 - [Student page and FAQ](https://opennet.punith.tech/app/): what the app does, install steps, safety
-- [Android download (latest APK)](https://github.com/Opennet-sastra/opennet/releases/latest/download/opennet-android-arm64.apk)
+- [Android download (latest APK)](https://github.com/Opennet-sastra/opennet/releases/latest/download/opennet-arm64.apk)
 - [All releases, including Windows and Linux](https://github.com/Opennet-sastra/opennet/releases/latest)
 - [Source code](https://github.com/Opennet-sastra/opennet)
 - [Community site](https://opennet.punith.tech/)

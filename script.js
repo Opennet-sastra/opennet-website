@@ -37,11 +37,17 @@
   /* ---------- which platform is this? ---------- */
   function detectOS() {
     const ua = navigator.userAgent;
-    if (/android/i.test(ua)) return "android";
+    const hints = navigator.userAgentData;
+    if (/android/i.test(ua) || (hints && /android/i.test(hints.platform || ""))) return "android";
     if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return "ios";
     if (/windows/i.test(ua)) return "windows";
     if (/mac os/i.test(ua)) return "mac";
-    if (/linux|x11/i.test(ua)) return "linux";
+    // "Desktop site" on Android phones sends a Linux desktop user agent; a
+    // touch screen (or the mobile hint) gives the phone away.
+    if (/linux|x11/i.test(ua)) {
+      const touchPhone = (hints && hints.mobile) || (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 900);
+      return touchPhone ? "android" : "linux";
+    }
     return "other";
   }
 
