@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Support opennet: keep the free SASTRA student app running</title>
+  <meta name="description" content="opennet is free, with no ads and no tracking. The servers behind friends and the live campus map cost money every month. Pledge your support to keep it running for every SASTRA student." />
+  <meta name="theme-color" content="#F6F3EA" />
+  <meta property="og:title" content="Keep opennet running" />
+  <meta property="og:description" content="opennet is free, with no ads and no tracking. Students keep its servers running. Pledge your support." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://opennet.punith.tech/support/" />
+  <link rel="canonical" href="https://opennet.punith.tech/support/" />
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    /* Support page, mobile first. Builds on /style.css. */
+    html, body { overflow-x: hidden; }
+    .s-wrap { width: min(1100px, 100% - 2.5rem); margin: 0 auto; }
+    .s-sec { padding: 4rem 0 0; }
+    .s-sec h2 { font-family: var(--display); font-size: clamp(1.9rem, 6vw, 3.2rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 800; margin: 0.5rem 0 0.9rem; }
+    .s-sec h2 em { color: var(--leaf); font-style: normal; }
+    .s-lead { font-size: 1.05rem; color: var(--ink-2); margin: 0; max-width: 40rem; }
+
+    /* Hero */
+    .s-hero { padding: 5.2rem 0 0; }
+    .s-hero h1 { font-family: var(--display); font-size: clamp(2.3rem, 9vw, 4.6rem); line-height: 1; letter-spacing: -0.045em; font-weight: 800; margin: 0.7rem 0 1.1rem; }
+    .s-hero h1 em { color: var(--leaf); font-style: normal; }
+    .s-hero p { font-size: 1.08rem; color: var(--ink-2); margin: 0 0 0.8rem; max-width: 38rem; }
+    .s-cta { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.6rem; }
+    .s-cta .btn { justify-content: center; min-height: 52px; }
+    .s-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 2rem; }
+    .s-fact { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 0.9rem 0.8rem; }
+    .s-fact b { display: block; font: 800 1.45rem/1 var(--display); letter-spacing: -0.03em; }
+    .s-fact span { display: block; margin-top: 0.35rem; font-size: 0.8rem; color: var(--muted); line-height: 1.3; }
+
+    /* What support pays for */
+    .pays { display: grid; gap: 0.8rem; margin-top: 1.6rem; }
+    .pay { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.9rem; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.2rem; }
+    .pay .n { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--forest); color: #f6f8ef; display: grid; place-items: center; font: 700 1rem/1 var(--display); }
+    .pay h3 { font-family: var(--display); font-size: 1.15rem; margin: 0.15rem 0 0.3rem; letter-spacing: -0.01em; }
+    .pay p { margin: 0; color: var(--ink-2); font-size: 0.98rem; }
+
+    /* Costs */
+    .costs { display: grid; gap: 0.8rem; margin-top: 1.6rem; }
+    .cost { border-radius: 22px; padding: 1.3rem; background: var(--card); border: 1px solid var(--line); }
+    .cost.now { background: var(--sun); border-color: transparent; }
+    .cost.next { background: var(--sky); border-color: transparent; }
+    .cost .who { font: 500 0.76rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+    .cost .price { font: 800 2.1rem/1 var(--display); letter-spacing: -0.04em; margin: 0.7rem 0 0.2rem; }
+    .cost .price small { font: 600 0.95rem/1 var(--body); letter-spacing: 0; color: var(--ink-2); }
+    .cost p { margin: 0.5rem 0 0; color: var(--ink-2); font-size: 0.96rem; }
+    .note { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+
+    /* Limits */
+    .limits { display: grid; gap: 0.8rem; margin-top: 1.6rem; }
+    .limit { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.2rem; }
+    .limit h3 { font-family: var(--display); font-size: 1.15rem; margin: 0 0 0.3rem; }
+    .limit p { margin: 0; color: var(--ink-2); font-size: 0.98rem; }
+
+    /* Pledge */
+    .pledge { margin-top: 1.6rem; background: var(--forest); color: #f6f8ef; border-radius: 28px; padding: 1.5rem 1.2rem; box-shadow: var(--shadow); }
+    .pledge h3 { font-family: var(--display); font-size: 1.5rem; margin: 0 0 0.4rem; letter-spacing: -0.02em; }
+    .pl-intro p { color: #cfe0c6; margin: 0 0 1.4rem; }
+    .pledge fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; min-width: 0; }
+    .pledge legend { font: 500 0.78rem/1 var(--mono); letter-spacing: 0.04em; color: #cfe0c6; margin-bottom: 0.7rem; padding: 0; }
+    .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
+    .chips.amounts { grid-template-columns: repeat(4, 1fr); }
+    .chip.wide { grid-column: 1 / -1; }
+    .chip { position: relative; }
+    .chip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+    .chip span { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0.5rem; border-radius: 14px; border: 1.5px solid rgba(246, 248, 239, 0.35); font: 700 1.02rem/1.1 var(--body); text-align: center; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+    .chip input:checked + span { background: var(--sun); border-color: var(--sun); color: var(--ink); }
+    .chip input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+    .pledge .field > span { color: #cfe0c6; }
+    .pledge .field small { color: #a9c39d; }
+    .pledge .field input { font-size: 16px; min-height: 50px; }
+    .pl-fields { display: grid; gap: 0.8rem; margin-bottom: 1.1rem; }
+    #pl-other-wrap[hidden] { display: none; }
+    .pledge .btn-sun { --bg: var(--sun); --fg: var(--ink); width: 100%; justify-content: center; min-height: 54px; font-size: 1.05rem; box-shadow: 0 5px 0 #c9a443; }
+    .pledge .btn-sun[disabled] { opacity: 0.6; cursor: progress; }
+    .pl-status { margin: 0.8rem 0 0; font-size: 0.92rem; color: #cfe0c6; min-height: 1.2em; }
+    .pl-status.is-error { color: #ffbaa3; }
+    .pl-note { margin: 0.9rem 0 0; font: 500 0.72rem/1.45 var(--mono); color: #a9c39d; }
+    .pl-done { text-align: center; padding: 1rem 0; }
+    .pl-done .tick { width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--sun); color: var(--ink); display: grid; place-items: center; font: 800 1.6rem/1 var(--display); margin: 0 auto 1rem; }
+    .pl-done p { color: #cfe0c6; margin: 0.4rem 0 0; }
+
+    /* Other ways */
+    .others { display: grid; gap: 0.7rem; margin-top: 1.4rem; }
+    .other { display: flex; align-items: center; gap: 0.9rem; min-height: 64px; padding: 0.9rem 1.1rem; border-radius: 18px; background: var(--card); border: 1px solid var(--line); color: inherit; text-decoration: none; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+    .other .ico { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font: 700 1rem/1 var(--display); }
+    .other b { display: block; font-size: 1rem; }
+    .other span.t { display: block; font-size: 0.88rem; color: var(--muted); }
+
+    .s-faq { margin-top: 1.4rem; }
+    .s-end { padding: 4rem 0 7rem; text-align: center; }
+    .s-end h2 { font-family: var(--display); font-size: clamp(1.7rem, 6vw, 2.6rem); letter-spacing: -0.035em; margin: 0 0 1.2rem; }
+    .s-end .btn { min-height: 52px; }
+
+    /* Sticky support button on phones, hidden once the pledge form is on screen. */
+    .s-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: rgba(246, 243, 234, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); transition: transform 0.25s ease; }
+    .s-sticky .btn { width: 100%; justify-content: center; min-height: 50px; }
+    .s-sticky.away { transform: translateY(110%); }
+
+    @media (min-width: 760px) {
+      .s-sec { padding-top: 6rem; }
+      .s-hero { padding-top: 8rem; }
+      .nav-cta { min-height: 44px; }
+      .s-cta { flex-direction: row; }
+      .s-facts { max-width: 36rem; }
+      .pays, .costs, .limits { grid-template-columns: repeat(3, 1fr); }
+      .limits { grid-template-columns: repeat(3, 1fr); }
+      .pledge { padding: 2.4rem; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2.4rem; }
+      .pledge .pl-intro h3 { font-size: 2rem; }
+      .chips.amounts { grid-template-columns: repeat(4, 1fr); }
+      .pl-fields { grid-template-columns: 1fr 1fr; }
+      .others { grid-template-columns: repeat(3, 1fr); }
+      .s-sticky { display: none; }
+      .s-end { padding-bottom: 4rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#pledge">Skip to the pledge</a>
+
+  <header class="nav" id="nav">
+    <a href="/" class="brand">
+      <img src="/assets/logo.svg" alt="" width="34" height="34" />
+      <span>opennet</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/app/">For students</a>
+      <a href="#pays">What it pays for</a>
+      <a href="#costs">Costs</a>
+      <a href="#pledge">Pledge</a>
+      <a href="https://github.com/Opennet-sastra" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <a class="btn btn-dark btn-sm nav-cta" href="#pledge">Support</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="s-hero s-wrap">
+      <p class="eyebrow">Support opennet</p>
+      <h1>opennet is free because students <em>keep it running</em>.</h1>
+      <p>No ads, no tracking, no paywall. A few SASTRA students build it between classes.</p>
+      <p>Friends and the live campus map run on servers that cost money every month. Today they run on free plans with daily limits. Your support is what lets them grow with the campus.</p>
+      <div class="s-cta">
+        <a class="btn btn-primary btn-lg" href="#pledge">Pledge your support</a>
+        <a class="btn btn-ghost btn-lg" href="#costs">See what it costs</a>
+      </div>
+      <div class="s-facts" aria-label="opennet in numbers">
+        <div class="s-fact"><b>₹0</b><span>to use, for every student</span></div>
+        <div class="s-fact"><b>100</b><span>friends updates a day on the free plan</span></div>
+        <div class="s-fact"><b>9 PM</b><span>friends' places pause every night to save costs</span></div>
+      </div>
+    </section>
+
+    <section id="pays" class="s-sec s-wrap">
+      <p class="eyebrow">What your support pays for</p>
+      <h2>Every rupee goes to <em>servers</em>.</h2>
+      <p class="s-lead">Nobody is paid to build opennet. Support covers only what it costs to run.</p>
+      <div class="pays">
+        <div class="pay"><span class="n" aria-hidden="true">1</span><div><h3>Friends and the live map</h3><p>The server that passes campus spots between friends' phones, and the database behind it.</p></div></div>
+        <div class="pay"><span class="n" aria-hidden="true">2</span><div><h3>Higher daily limits</h3><p>A paid plan lifts the shared daily allowance, so friends' places don't pause on busy days.</p></div></div>
+        <div class="pay"><span class="n" aria-hidden="true">3</span><div><h3>Keeping it free</h3><p>No ads and no selling data, now or later. Students paying for students keeps it that way.</p></div></div>
+      </div>
+    </section>
+
+    <section id="costs" class="s-sec s-wrap">
+      <p class="eyebrow">What it costs</p>
+      <h2>The cost grows with <em>daily users</em>.</h2>
+      <p class="s-lead">Everything in opennet except friends and the live map runs on your phone and costs nothing. These are the server costs as more students use it each day.</p>
+      <div class="costs">
+        <div class="cost">
+          <span class="who">Up to ~1,000 students a day</span>
+          <p class="price">$0 <small>/ month</small></p>
+          <p>Free plans, with a 100,000 requests a day limit for all students together.</p>
+        </div>
+        <div class="cost now">
+          <span class="who">~1,000 to ~4,000 a day</span>
+          <p class="price">~$6 <small>/ month</small></p>
+          <p>Past the free limit, the server's paid plan starts at $5 a month.</p>
+        </div>
+        <div class="cost next">
+          <span class="who">~10,000 a day</span>
+          <p class="price">$15+ <small>/ month</small></p>
+          <p>More requests, and a bigger database to handle the rush between classes.</p>
+        </div>
+      </div>
+      <p class="note">Estimates from Cloudflare's and MongoDB's published prices in December 2026, at about 80–100 updates per student per day. We will replace them with real figures as they come in.</p>
+    </section>
+
+    <section id="limits" class="s-sec s-wrap">
+      <p class="eyebrow">If the app sent you here</p>
+      <h2>Why friends' places <em>pause</em>.</h2>
+      <p class="s-lead">These limits keep opennet free while it runs on free plans. Support is what raises them.</p>
+      <div class="limits">
+        <div class="limit"><h3>100 updates a day per student</h3><p>Sharing your spot and seeing your friends' places. Resets at 5:30 AM.</p></div>
+        <div class="limit"><h3>Off from 9 PM to 7 AM</h3><p>Friends' places pause at night. Friend requests and the rest of the app keep working.</p></div>
+        <div class="limit"><h3>One shared allowance</h3><p>100,000 requests a day for all students together. When it runs out, friends' places return at 5:30 AM.</p></div>
+      </div>
+    </section>
+
+    <section id="pledge" class="s-sec s-wrap">
+      <p class="eyebrow">Pledge</p>
+      <h2>Back opennet <em>today</em>.</h2>
+      <p class="s-lead">Online payments open soon. Pledge now and we will email you the moment they do. Pledges tell us how much we can count on before we commit to a paid plan.</p>
+
+      <!--
+        PAYMENT: when payments are ready, replace or extend this form with the
+        payment step (UPI / payment link). Until then it only records a pledge
+        by email through Web3Forms (same access key as the join form on the
+        home page; the key is public by design).
+      -->
+      <div class="pledge">
+        <div class="pl-intro">
+          <h3>Choose what you can give</h3>
+          <p>Any amount helps. Monthly support is what lets us plan.</p>
+        </div>
+        <form id="pledge-form" data-key="c67cf59a-66ce-41d8-9829-2ce6cf6f14f4" novalidate>
+          <div class="pl-start">
+            <fieldset>
+              <legend>How often</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="often" value="Monthly" checked /><span>Monthly</span></label>
+                <label class="chip"><input type="radio" name="often" value="One time" /><span>One time</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Amount</legend>
+              <div class="chips amounts">
+                <label class="chip"><input type="radio" name="amount" value="49" /><span>₹49</span></label>
+                <label class="chip"><input type="radio" name="amount" value="99" checked /><span>₹99</span></label>
+                <label class="chip"><input type="radio" name="amount" value="199" /><span>₹199</span></label>
+                <label class="chip"><input type="radio" name="amount" value="499" /><span>₹499</span></label>
+                <label class="chip wide"><input type="radio" name="amount" value="other" /><span>Other amount</span></label>
+              </div>
+            </fieldset>
+            <div class="pl-fields">
+              <label class="field" id="pl-other-wrap" hidden><span>Amount in ₹</span><input name="other" type="number" inputmode="numeric" min="10" max="100000" step="1" placeholder="e.g. 150" /></label>
+              <label class="field"><span>Name</span><input name="name" autocomplete="name" required maxlength="80" /></label>
+              <label class="field"><span>Email <small>to tell you when payments open</small></span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" /></label>
+            </div>
+            <input class="join-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="btn btn-sun" type="submit">Pledge ₹99 a month</button>
+            <p class="pl-status" role="status" aria-live="polite"></p>
+            <p class="pl-note">Nothing is charged now. Sent by email through Web3Forms; we use it only to contact you about your pledge.</p>
+          </div>
+          <div class="pl-done" hidden>
+            <span class="tick" aria-hidden="true">✓</span>
+            <h3>Thank you, <span data-name>friend</span>.</h3>
+            <p>Your pledge is recorded. We will email you when payments open.</p>
+            <p>Until then, sending opennet to your class group helps the most.</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="others">
+        <button class="other" id="share-btn" type="button"><span class="ico" aria-hidden="true">↗</span><span><b>Share opennet</b><span class="t" id="share-note">Send it to your class group.</span></span></button>
+        <a class="other" href="https://github.com/Opennet-sastra/opennet" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">★</span><span><b>Star it on GitHub</b><span class="t">Helps other students find it.</span></span></a>
+        <a class="other" href="/#community"><span class="ico" aria-hidden="true">+</span><span><b>Build with us</b><span class="t">Code, design or testing.</span></span></a>
+      </div>
+    </section>
+
+    <section class="s-sec s-wrap">
+      <p class="eyebrow">Questions</p>
+      <h2>Common <em>questions</em>.</h2>
+      <div class="faq s-faq">
+        <details>
+          <summary>Will opennet stay free?</summary>
+          <p>Yes. Everything in the app stays free and without ads. Support pays for the servers behind friends and the live map.</p>
+        </details>
+        <details>
+          <summary>Is a pledge a payment?</summary>
+          <p>No. Nothing is charged. A pledge tells us you intend to support, and we email you when online payments open.</p>
+        </details>
+        <details>
+          <summary>Who runs opennet?</summary>
+          <p>A small group of SASTRA students. It is an independent community project, not an official SASTRA app.</p>
+        </details>
+        <details>
+          <summary>How will I know where the money goes?</summary>
+          <p>This page lists what the servers cost. Once payments open, we will publish what support paid for, here.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="s-end s-wrap">
+      <h2>Keep opennet free for every student.</h2>
+      <a class="btn btn-primary btn-lg" href="#pledge">Pledge your support</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a href="/" class="brand brand-light"><img src="/assets/logo.svg" alt="" width="34" height="34" /><span>opennet</span></a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/Opennet-sastra" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Opennet-sastra/opennet/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy">Privacy policy</a>
+      </nav>
+    </div>
+    <p class="footer-big" aria-hidden="true">opennet</p>
+    <p class="disclaimer">
+      Opennet is an independent student community. It is not affiliated with, endorsed by or supported by
+      SASTRA Deemed University. It only accesses data you can already see with your own login.
+    </p>
+    <p class="footer-sig">Made by students at SASTRA · <span id="year">2026</span></p>
+  </footer>
+
+  <div class="s-sticky" id="sticky"><a class="btn btn-primary" href="#pledge">Pledge your support</a></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const $ = (s, el = document) => el.querySelector(s);
+      $("#year").textContent = new Date().getFullYear();
+
+      // Nav: shadow on scroll, menu on small screens.
+      const nav = $("#nav"), toggle = $("#nav-toggle");
+      const onScroll = () => nav.classList.toggle("scrolled", scrollY > 10);
+      addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      const close = () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); };
+      toggle.addEventListener("click", () => {
+        const open = !nav.classList.contains("open");
+        nav.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+      document.querySelectorAll("#nav-links a").forEach((a) => a.addEventListener("click", close));
+      addEventListener("keydown", (e) => e.key === "Escape" && close());
+
+      // Sticky button: hidden while the pledge form or the footer is on screen.
+      const sticky = $("#sticky");
+      if ("IntersectionObserver" in window) {
+        const seen = new Set();
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+          sticky.classList.toggle("away", seen.size > 0);
+        }, { threshold: 0.15 });
+        [".pledge", ".s-end", ".footer"].forEach((s) => io.observe($(s)));
+      }
+
+      // Pledge form.
+      const form = $("#pledge-form");
+      const submit = $("button[type=submit]", form);
+      const status = $(".pl-status", form);
+      const otherWrap = $("#pl-other-wrap");
+      const other = form.elements.other;
+      const amount = () => {
+        const v = form.elements.amount.value;
+        if (v !== "other") return Number(v);
+        const n = Math.round(Number(other.value));
+        return Number.isFinite(n) && n >= 10 ? n : 0;
+      };
+      const label = () => {
+        const a = amount();
+        const monthly = form.elements.often.value === "Monthly";
+        submit.textContent = a ? `Pledge ₹${a}${monthly ? " a month" : ""}` : "Pledge";
+      };
+      form.addEventListener("change", (e) => {
+        if (e.target.name === "amount") {
+          otherWrap.hidden = e.target.value !== "other";
+          if (!otherWrap.hidden) other.focus();
+        }
+        label();
+      });
+      other.addEventListener("input", label);
+      ["name", "email", "other"].forEach((n) => form.elements[n].addEventListener("input", (e) => e.target.removeAttribute("aria-invalid")));
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        status.classList.remove("is-error");
+        const name = form.elements.name, email = form.elements.email;
+        let bad = null;
+        if (!amount()) { other.setAttribute("aria-invalid", "true"); bad = bad || other; }
+        if (!name.value.trim()) { name.setAttribute("aria-invalid", "true"); bad = bad || name; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.setAttribute("aria-invalid", "true"); bad = bad || email; }
+        if (bad) {
+          status.textContent = bad === other ? "Enter an amount of ₹10 or more." : "Please fill in your name and email.";
+          status.classList.add("is-error");
+          bad.focus();
+          return;
+        }
+        const a = amount(), often = form.elements.often.value;
+        const body = new FormData();
+        body.append("access_key", form.dataset.key);
+        body.append("subject", `opennet: pledge of ₹${a} (${often.toLowerCase()}) from ${name.value.trim()}`);
+        body.append("from_name", "opennet website");
+        body.append("name", name.value.trim());
+        body.append("email", email.value.trim());
+        body.append("amount", `₹${a}`);
+        body.append("how often", often);
+        if (form.elements.botcheck.checked) body.append("botcheck", "on");
+        submit.disabled = true;
+        status.textContent = "Sending…";
+        try {
+          const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || out.success === false) throw new Error(out.message || res.status);
+          $("[data-name]", form).textContent = name.value.trim().split(/\s+/)[0];
+          $(".pl-start", form).hidden = true;
+          $(".pl-done", form).hidden = false;
+        } catch (_) {
+          status.textContent = "That didn't go through. Check your connection and try again.";
+          status.classList.add("is-error");
+        } finally {
+          submit.disabled = false;
+        }
+      });
+
+      // Share the site (the app is what helps).
+      $("#share-btn").addEventListener("click", async () => {
+        const data = {
+          title: "opennet",
+          text: "Attendance, marks, timetable and a campus map for SASTRA, in one free app:",
+          url: location.origin + "/",
+        };
+        try {
+          if (navigator.share) { await navigator.share(data); return; }
+          await navigator.clipboard.writeText(`${data.text} ${data.url}`);
+          $("#share-note").textContent = "Link copied. Paste it in your class group.";
+        } catch (_) { /* cancelled */ }
+      });
+    })();
+  </script>
+</body>
+</html>

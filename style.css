@@ -486,6 +486,8 @@ button.member-join:focus-visible { outline: 2px solid var(--ink); outline-offset
 .support-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 1.3rem/1 var(--display); }
 .support h3 { font-size: 1.35rem; margin: 1.2rem 0 0.35rem; }
 .support p { color: var(--ink-2); font-size: 0.96rem; }
+.support-main { margin-bottom: 1.1rem; width: 100%; }
+.support-main h3 { font-size: 1.6rem; }
 
 /* ---------- faq ---------- */
 #faq { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2rem 4rem; align-items: start; }
