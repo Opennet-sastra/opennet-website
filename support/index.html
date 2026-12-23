@@ -70,6 +70,7 @@
     .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
     .chips.amounts { grid-template-columns: repeat(4, 1fr); }
     .chip.wide { grid-column: 1 / -1; }
+    .chip small { font: 500 0.78rem/1 var(--body); margin-left: 0.45rem; opacity: 0.8; }
     .chip { position: relative; }
     .chip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
     .chip span { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0.5rem; border-radius: 14px; border: 1.5px solid rgba(246, 248, 239, 0.35); font: 700 1.02rem/1.1 var(--body); text-align: center; transition: background 0.15s, border-color 0.15s, color 0.15s; }
@@ -117,6 +118,7 @@
       .pledge { padding: 2.4rem; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2.4rem; }
       .pledge .pl-intro h3 { font-size: 2rem; }
       .chips.amounts { grid-template-columns: repeat(4, 1fr); }
+      .chip.wide { grid-column: span 2; }
       .pl-fields { grid-template-columns: 1fr 1fr; }
       .others { grid-template-columns: repeat(3, 1fr); }
       .s-sticky { display: none; }
@@ -222,7 +224,7 @@
       <div class="pledge">
         <div class="pl-intro">
           <h3>Choose what you can give</h3>
-          <p>Any amount helps. Monthly support is what lets us plan.</p>
+          <p>Even ₹10 a month helps. Fifty students giving ₹20 a month cover the servers.</p>
         </div>
         <form id="pledge-form" data-key="c67cf59a-66ce-41d8-9829-2ce6cf6f14f4" novalidate>
           <div class="pl-start">
@@ -236,20 +238,21 @@
             <fieldset>
               <legend>Amount</legend>
               <div class="chips amounts">
-                <label class="chip"><input type="radio" name="amount" value="49" /><span>₹49</span></label>
-                <label class="chip"><input type="radio" name="amount" value="99" checked /><span>₹99</span></label>
-                <label class="chip"><input type="radio" name="amount" value="199" /><span>₹199</span></label>
-                <label class="chip"><input type="radio" name="amount" value="499" /><span>₹499</span></label>
+                <label class="chip"><input type="radio" name="amount" value="10" /><span>₹10</span></label>
+                <label class="chip"><input type="radio" name="amount" value="20" /><span>₹20</span></label>
+                <label class="chip"><input type="radio" name="amount" value="50" checked /><span>₹50</span></label>
+                <label class="chip"><input type="radio" name="amount" value="100" /><span>₹100</span></label>
+                <label class="chip wide thanks"><input type="radio" name="amount" value="1000" /><span>₹1,000 <small>a big thank-you</small></span></label>
                 <label class="chip wide"><input type="radio" name="amount" value="other" /><span>Other amount</span></label>
               </div>
             </fieldset>
             <div class="pl-fields">
-              <label class="field" id="pl-other-wrap" hidden><span>Amount in ₹</span><input name="other" type="number" inputmode="numeric" min="10" max="100000" step="1" placeholder="e.g. 150" /></label>
+              <label class="field" id="pl-other-wrap" hidden><span>Amount in ₹</span><input name="other" type="number" inputmode="numeric" min="10" max="1000" step="1" placeholder="₹10 to ₹1,000" /></label>
               <label class="field"><span>Name</span><input name="name" autocomplete="name" required maxlength="80" /></label>
               <label class="field"><span>Email <small>to tell you when payments open</small></span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" /></label>
             </div>
             <input class="join-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <button class="btn btn-sun" type="submit">Pledge ₹99 a month</button>
+            <button class="btn btn-sun" type="submit">Pledge ₹50 a month</button>
             <p class="pl-status" role="status" aria-live="polite"></p>
             <p class="pl-note">Nothing is charged now. Sent by email through Web3Forms; we use it only to contact you about your pledge.</p>
           </div>
@@ -359,7 +362,7 @@
         const v = form.elements.amount.value;
         if (v !== "other") return Number(v);
         const n = Math.round(Number(other.value));
-        return Number.isFinite(n) && n >= 10 ? n : 0;
+        return Number.isFinite(n) && n >= 10 && n <= 1000 ? n : 0;
       };
       const label = () => {
         const a = amount();
@@ -385,7 +388,7 @@
         if (!name.value.trim()) { name.setAttribute("aria-invalid", "true"); bad = bad || name; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.setAttribute("aria-invalid", "true"); bad = bad || email; }
         if (bad) {
-          status.textContent = bad === other ? "Enter an amount of ₹10 or more." : "Please fill in your name and email.";
+          status.textContent = bad === other ? "Enter an amount from ₹10 to ₹1,000." : "Please fill in your name and email.";
           status.classList.add("is-error");
           bad.focus();
           return;
