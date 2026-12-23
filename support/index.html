@@ -19,6 +19,7 @@
   <style>
     /* Support page, mobile first. Builds on /style.css. */
     html, body { overflow-x: hidden; }
+    [hidden] { display: none !important; }
     .s-wrap { width: min(1100px, 100% - 2.5rem); margin: 0 auto; }
     .s-sec { padding: 4rem 0 0; }
     .s-sec h2 { font-family: var(--display); font-size: clamp(1.9rem, 6vw, 3.2rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 800; margin: 0.5rem 0 0.9rem; }
@@ -86,6 +87,17 @@
     .pl-status { margin: 0.8rem 0 0; font-size: 0.92rem; color: #cfe0c6; min-height: 1.2em; }
     .pl-status.is-error { color: #ffbaa3; }
     .pl-note { margin: 0.9rem 0 0; font: 500 0.72rem/1.45 var(--mono); color: #a9c39d; }
+    .pl-pay { text-align: center; }
+    .pl-pay h3 { margin-bottom: 0.5rem; }
+    .pl-pay-how { color: #cfe0c6; margin: 0 0 1rem; }
+    .pl-qr { background: #fff; border-radius: 18px; padding: 0.8rem; width: min(240px, 100%); margin: 0 auto 1rem; }
+    .pl-qr svg { display: block; width: 100%; height: auto; }
+    .pl-upi { color: #cfe0c6; margin: 0 0 1rem; font-size: 0.95rem; word-break: break-all; }
+    .pl-upi b { color: #fff; font-family: var(--mono); font-weight: 500; }
+    .pl-copy { font: 600 0.85rem/1 var(--body); color: var(--ink); background: var(--sage); border: 0; border-radius: 999px; padding: 0.5rem 0.9rem; margin-left: 0.4rem; cursor: pointer; min-height: 36px; }
+    .pl-pay .btn { width: 100%; justify-content: center; min-height: 52px; margin-top: 0.6rem; }
+    .btn-ghost-light { --bg: transparent; --fg: #f6f8ef; border: 1.5px solid rgba(246, 248, 239, 0.5); }
+    .pl-back { background: none; border: 0; color: #cfe0c6; font: 600 0.92rem/1 var(--body); text-decoration: underline; margin-top: 1rem; padding: 0.6rem; cursor: pointer; }
     .pl-done { text-align: center; padding: 1rem 0; }
     .pl-done .tick { width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--sun); color: var(--ink); display: grid; place-items: center; font: 800 1.6rem/1 var(--display); margin: 0 auto 1rem; }
     .pl-done p { color: #cfe0c6; margin: 0.4rem 0 0; }
@@ -216,17 +228,24 @@
       <p class="s-lead">Online payments open soon. Pledge now and we will email you the moment they do. Pledges tell us how much we can count on before we commit to a paid plan.</p>
 
       <!--
-        PAYMENT: when payments are ready, replace or extend this form with the
-        payment step (UPI / payment link). Until then it only records a pledge
-        by email through Web3Forms (same access key as the join form on the
-        home page; the key is public by design).
+        PAYMENT (UPI). Put the UPI ID that receives support in data-upi on the
+        form below, e.g. data-upi="opennet@ybl" (a free business QR's ID from
+        PhonePe Business, Paytm for Business or BHIM works best). Then:
+        - phones: "Pay ₹50 with UPI" opens the student's UPI app with the
+          amount filled in (a upi://pay link);
+        - every device: a QR for the same payment, made in the browser
+          (/assets/js/qrcode.js), and the UPI ID to copy;
+        - name and email are optional; if given they are emailed through
+          Web3Forms (monthly supporters get a reminder each month by hand).
+        While data-upi is empty the form only records pledges by email.
+        The Web3Forms key is the join form's; it is public by design.
       -->
       <div class="pledge">
         <div class="pl-intro">
           <h3>Choose what you can give</h3>
           <p>Even ₹10 a month helps. Fifty students giving ₹20 a month cover the servers.</p>
         </div>
-        <form id="pledge-form" data-key="c67cf59a-66ce-41d8-9829-2ce6cf6f14f4" novalidate>
+        <form id="pledge-form" data-key="c67cf59a-66ce-41d8-9829-2ce6cf6f14f4" data-upi="" data-upi-name="opennet" novalidate>
           <div class="pl-start">
             <fieldset>
               <legend>How often</legend>
@@ -248,19 +267,32 @@
             </fieldset>
             <div class="pl-fields">
               <label class="field" id="pl-other-wrap" hidden><span>Amount in ₹</span><input name="other" type="number" inputmode="numeric" min="10" max="500" step="1" placeholder="₹10 to ₹500" /></label>
-              <label class="field"><span>Name</span><input name="name" autocomplete="name" required maxlength="80" /></label>
-              <label class="field"><span>Email <small>to tell you when payments open</small></span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" /></label>
+              <label class="field"><span>Name <small data-upi-only hidden>optional</small></span><input name="name" autocomplete="name" maxlength="80" /></label>
+              <label class="field"><span>Email <small data-pledge-only>to tell you when payments open</small><small data-upi-only hidden>optional, for a monthly reminder</small></span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" /></label>
             </div>
             <input class="join-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button class="btn btn-sun" type="submit">Pledge ₹50 a month</button>
             <p class="pl-status" role="status" aria-live="polite"></p>
-            <p class="pl-note">Nothing is charged now. Sent by email through Web3Forms; we use it only to contact you about your pledge.</p>
+            <p class="pl-note" data-pledge-only>Nothing is charged now. Sent by email through Web3Forms; we use it only to contact you about your pledge.</p>
+            <p class="pl-note" data-upi-only hidden>Paid with your own UPI app, straight to opennet's UPI ID: no fees, no card details, nothing stored on this site. Name and email, if you give them, reach us by email through Web3Forms.</p>
+          </div>
+          <div class="pl-pay" hidden>
+            <h3>Pay <span data-pay-amount>₹50</span> with UPI</h3>
+            <p class="pl-pay-how" data-touch-only>Your UPI app should open now. If it didn't, scan the code from another phone or pay to the UPI ID below.</p>
+            <p class="pl-pay-how" data-desk-only>Scan with GPay, PhonePe, Paytm or any UPI app on your phone.</p>
+            <div class="pl-qr" role="img" aria-label="UPI QR code for this payment"></div>
+            <p class="pl-upi">UPI ID <b data-upi-id></b> <button class="pl-copy" type="button">Copy</button></p>
+            <a class="btn btn-sun pl-open" data-touch-only href="#">Open UPI app again</a>
+            <button class="btn btn-ghost-light pl-paid" type="button">I've paid</button>
+            <button class="pl-back" type="button">Change amount</button>
           </div>
           <div class="pl-done" hidden>
             <span class="tick" aria-hidden="true">✓</span>
             <h3>Thank you, <span data-name>friend</span>.</h3>
-            <p>Your pledge is recorded. We will email you when payments open.</p>
-            <p>Until then, sending opennet to your class group helps the most.</p>
+            <p data-pledge-only>Your pledge is recorded. We will email you when payments open.</p>
+            <p data-upi-only hidden>Your support keeps friends and the live map running for every student.</p>
+            <p data-monthly-only hidden>We'll remind you next month.</p>
+            <p>Sending opennet to your class group helps too.</p>
           </div>
         </form>
       </div>
@@ -319,6 +351,7 @@
     <p class="footer-sig">Made by students at SASTRA · <span id="year">2026</span></p>
   </footer>
 
+  <script src="/assets/js/qrcode.js" defer></script>
   <div class="s-sticky" id="sticky"><a class="btn btn-primary" href="#pledge">Pledge your support</a></div>
 
   <script>
@@ -352,23 +385,40 @@
         [".pledge", ".s-end", ".footer"].forEach((s) => io.observe($(s)));
       }
 
-      // Pledge form.
+      // Pledge form: UPI payment when data-upi is set, else pledges by email.
       const form = $("#pledge-form");
+      const UPI = (form.dataset.upi || "").trim();
+      const PAYEE = (form.dataset.upiName || "opennet").trim();
+      const MIN = 10, MAX = 500;
+      const touch = matchMedia("(pointer: coarse)").matches;
       const submit = $("button[type=submit]", form);
       const status = $(".pl-status", form);
       const otherWrap = $("#pl-other-wrap");
       const other = form.elements.other;
+      const show = (sel, on) => form.querySelectorAll(sel).forEach((el) => { el.hidden = !on; });
+      show("[data-upi-only]", !!UPI);
+      show("[data-pledge-only]", !UPI);
+      show("[data-touch-only]", touch);
+      show("[data-desk-only]", !touch);
+      if (UPI) {
+        $("#pledge .eyebrow").textContent = "Support";
+        $("#pledge .s-lead").textContent = "Pay with any UPI app. There are no fees, so every rupee reaches the servers.";
+        $("[data-upi-id]", form).textContent = UPI;
+      }
+
       const amount = () => {
         const v = form.elements.amount.value;
         if (v !== "other") return Number(v);
         const n = Math.round(Number(other.value));
-        return Number.isFinite(n) && n >= 10 && n <= 500 ? n : 0;
+        return Number.isFinite(n) && n >= MIN && n <= MAX ? n : 0;
       };
+      const monthly = () => form.elements.often.value === "Monthly";
       const label = () => {
         const a = amount();
-        const monthly = form.elements.often.value === "Monthly";
-        submit.textContent = a ? `Pledge ₹${a}${monthly ? " a month" : ""}` : "Pledge";
+        if (UPI) submit.textContent = a ? `Pay ₹${a} with UPI` : "Pay with UPI";
+        else submit.textContent = a ? `Pledge ₹${a}${monthly() ? " a month" : ""}` : "Pledge";
       };
+      label();
       form.addEventListener("change", (e) => {
         if (e.target.name === "amount") {
           otherWrap.hidden = e.target.value !== "other";
@@ -379,39 +429,93 @@
       other.addEventListener("input", label);
       ["name", "email", "other"].forEach((n) => form.elements[n].addEventListener("input", (e) => e.target.removeAttribute("aria-invalid")));
 
+      // Name, email, amount by email (Web3Forms). Throws on failure.
+      async function record(kind) {
+        const name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
+        const a = amount(), often = form.elements.often.value;
+        const body = new FormData();
+        body.append("access_key", form.dataset.key);
+        body.append("subject", `opennet: ${kind} of ₹${a} (${often.toLowerCase()}) from ${name || "a student"}`);
+        body.append("from_name", "opennet website");
+        body.append("name", name || "-");
+        body.append("email", email || "-");
+        body.append("amount", `₹${a}`);
+        body.append("how often", often);
+        if (form.elements.botcheck.checked) body.append("botcheck", "on");
+        const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || out.success === false) throw new Error(out.message || res.status);
+      }
+
+      function upiLink(a) {
+        const q = new URLSearchParams({ pa: UPI, pn: PAYEE, am: a.toFixed(2), cu: "INR", tn: "Support opennet" });
+        return "upi://pay?" + q.toString().replace(/\+/g, "%20");
+      }
+
+      function done() {
+        const name = form.elements.name.value.trim();
+        $("[data-name]", form).textContent = name ? name.split(/\s+/)[0] : "friend";
+        show("[data-monthly-only]", !!UPI && monthly() && !!form.elements.email.value.trim());
+        $(".pl-start", form).hidden = true;
+        $(".pl-pay", form).hidden = true;
+        $(".pl-done", form).hidden = false;
+      }
+
+      function pay(a) {
+        const link = upiLink(a);
+        $("[data-pay-amount]", form).textContent = `₹${a}`;
+        const qr = $(".pl-qr", form);
+        qr.textContent = "";
+        if (window.qrcode) {
+          const code = window.qrcode(0, "M");
+          code.addData(link);
+          code.make();
+          qr.innerHTML = code.createSvgTag(6, 2);
+        } else {
+          qr.hidden = true;
+        }
+        $(".pl-open", form).href = link;
+        $(".pl-start", form).hidden = true;
+        $(".pl-pay", form).hidden = false;
+        if (touch) location.href = link;
+      }
+
+      $(".pl-copy", form).addEventListener("click", async (e) => {
+        try { await navigator.clipboard.writeText(UPI); e.target.textContent = "Copied"; } catch (_) { /* no clipboard */ }
+      });
+      $(".pl-paid", form).addEventListener("click", done);
+      $(".pl-back", form).addEventListener("click", () => {
+        $(".pl-pay", form).hidden = true;
+        $(".pl-start", form).hidden = false;
+      });
+
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         status.classList.remove("is-error");
         const name = form.elements.name, email = form.elements.email;
-        let bad = null;
-        if (!amount()) { other.setAttribute("aria-invalid", "true"); bad = bad || other; }
-        if (!name.value.trim()) { name.setAttribute("aria-invalid", "true"); bad = bad || name; }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.setAttribute("aria-invalid", "true"); bad = bad || email; }
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+        let bad = null, why = "";
+        if (!amount()) { other.setAttribute("aria-invalid", "true"); bad = other; why = `Enter an amount from ₹${MIN} to ₹${MAX}.`; }
+        else if (!UPI && !name.value.trim()) { name.setAttribute("aria-invalid", "true"); bad = name; why = "Please fill in your name and email."; }
+        else if ((!UPI || email.value.trim()) && !emailOk) { email.setAttribute("aria-invalid", "true"); bad = email; why = UPI ? "That email doesn't look right. Leave it empty if you prefer." : "Please fill in your name and email."; }
         if (bad) {
-          status.textContent = bad === other ? "Enter an amount from ₹10 to ₹500." : "Please fill in your name and email.";
+          status.textContent = why;
           status.classList.add("is-error");
           bad.focus();
           return;
         }
-        const a = amount(), often = form.elements.often.value;
-        const body = new FormData();
-        body.append("access_key", form.dataset.key);
-        body.append("subject", `opennet: pledge of ₹${a} (${often.toLowerCase()}) from ${name.value.trim()}`);
-        body.append("from_name", "opennet website");
-        body.append("name", name.value.trim());
-        body.append("email", email.value.trim());
-        body.append("amount", `₹${a}`);
-        body.append("how often", often);
-        if (form.elements.botcheck.checked) body.append("botcheck", "on");
+        if (UPI) {
+          // The payment doesn't wait for the email; a failed email is not the student's problem.
+          if (name.value.trim() || email.value.trim()) record("UPI support").catch(() => {});
+          status.textContent = "";
+          pay(amount());
+          return;
+        }
         submit.disabled = true;
         status.textContent = "Sending…";
         try {
-          const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body });
-          const out = await res.json().catch(() => ({}));
-          if (!res.ok || out.success === false) throw new Error(out.message || res.status);
-          $("[data-name]", form).textContent = name.value.trim().split(/\s+/)[0];
-          $(".pl-start", form).hidden = true;
-          $(".pl-done", form).hidden = false;
+          await record("pledge");
+          done();
         } catch (_) {
           status.textContent = "That didn't go through. Check your connection and try again.";
           status.classList.add("is-error");
