@@ -242,12 +242,12 @@
                 <label class="chip"><input type="radio" name="amount" value="20" /><span>₹20</span></label>
                 <label class="chip"><input type="radio" name="amount" value="50" checked /><span>₹50</span></label>
                 <label class="chip"><input type="radio" name="amount" value="100" /><span>₹100</span></label>
-                <label class="chip wide thanks"><input type="radio" name="amount" value="1000" /><span>₹1,000 <small>a big thank-you</small></span></label>
+                <label class="chip wide thanks"><input type="radio" name="amount" value="500" /><span>₹500 <small>a big thank-you</small></span></label>
                 <label class="chip wide"><input type="radio" name="amount" value="other" /><span>Other amount</span></label>
               </div>
             </fieldset>
             <div class="pl-fields">
-              <label class="field" id="pl-other-wrap" hidden><span>Amount in ₹</span><input name="other" type="number" inputmode="numeric" min="10" max="1000" step="1" placeholder="₹10 to ₹1,000" /></label>
+              <label class="field" id="pl-other-wrap" hidden><span>Amount in ₹</span><input name="other" type="number" inputmode="numeric" min="10" max="500" step="1" placeholder="₹10 to ₹500" /></label>
               <label class="field"><span>Name</span><input name="name" autocomplete="name" required maxlength="80" /></label>
               <label class="field"><span>Email <small>to tell you when payments open</small></span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" /></label>
             </div>
@@ -362,7 +362,7 @@
         const v = form.elements.amount.value;
         if (v !== "other") return Number(v);
         const n = Math.round(Number(other.value));
-        return Number.isFinite(n) && n >= 10 && n <= 1000 ? n : 0;
+        return Number.isFinite(n) && n >= 10 && n <= 500 ? n : 0;
       };
       const label = () => {
         const a = amount();
@@ -388,7 +388,7 @@
         if (!name.value.trim()) { name.setAttribute("aria-invalid", "true"); bad = bad || name; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.setAttribute("aria-invalid", "true"); bad = bad || email; }
         if (bad) {
-          status.textContent = bad === other ? "Enter an amount from ₹10 to ₹1,000." : "Please fill in your name and email.";
+          status.textContent = bad === other ? "Enter an amount from ₹10 to ₹500." : "Please fill in your name and email.";
           status.classList.add("is-error");
           bad.focus();
           return;
