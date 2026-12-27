@@ -56,6 +56,7 @@ body::before {
 
 img { max-width: 100%; display: block; }
 a { color: inherit; }
+main { overflow-x: clip; } /* the tilted marquee is wider than the screen */
 h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.02em; }
 p { margin: 0; }
 code { font-family: var(--mono); font-size: 0.88em; background: rgba(20, 35, 58, 0.07); padding: 0.1em 0.4em; border-radius: 6px; }
@@ -380,7 +381,7 @@ em { font-style: normal; }
 .link-arrow { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--sage); padding-bottom: 2px; }
 
 /* ---------- community ---------- */
-.members { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.members { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; }
 .member {
   --tint: var(--sage);
   display: flex; flex-direction: column;
@@ -675,6 +676,24 @@ button.member-join:focus-visible { outline: 2px solid var(--ink); outline-offset
 body.join-open { overflow: hidden; }
 
 @media (max-width: 1020px) {
+  .nav { gap: 0.5rem; }
+  .nav-cta { margin-left: auto; white-space: nowrap; padding-inline: 0.9rem; }
+  .nav-toggle {
+    display: grid; place-content: center; gap: 6px;
+    width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(20, 35, 58, 0.08); cursor: pointer;
+  }
+  .nav-toggle span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform 0.3s; }
+  .nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .nav-links {
+    position: absolute; left: 0; right: 0; top: calc(100% + 0.5rem);
+    flex-direction: column; gap: 0; padding: 0.6rem;
+    background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow);
+    opacity: 0; pointer-events: none; transform: translateY(-8px); transition: opacity 0.2s, transform 0.2s;
+  }
+  .nav-links a { padding: 0.85rem 1rem; font-size: 1.05rem; }
+  .nav.open .nav-links { opacity: 1; pointer-events: auto; transform: none; }
+
   .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 2.5rem; }
   .hero-art { height: 560px; min-height: 0; max-width: 620px; width: 100%; margin: 0 auto; }
   .bento {
@@ -704,24 +723,6 @@ body.join-open { overflow: hidden; }
   .join-grid { grid-template-columns: 1fr; }
   .join-dialog { border-radius: 22px; }
   body { font-size: 1rem; }
-  .nav { gap: 0.5rem; }
-  .nav-cta { margin-left: auto; }
-  .nav-toggle {
-    display: grid; place-content: center; gap: 6px;
-    width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(20, 35, 58, 0.08); cursor: pointer;
-  }
-  .nav-toggle span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform 0.3s; }
-  .nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
-  .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-  .nav-links {
-    position: absolute; left: 0; right: 0; top: calc(100% + 0.5rem);
-    flex-direction: column; gap: 0; padding: 0.6rem;
-    background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow);
-    opacity: 0; pointer-events: none; transform: translateY(-8px); transition: opacity 0.2s, transform 0.2s;
-  }
-  .nav-links a { padding: 0.85rem 1rem; font-size: 1.05rem; }
-  .nav.open .nav-links { opacity: 1; pointer-events: auto; transform: none; }
-
   .hero-art { height: 440px; }
   .phone { width: 46%; border-radius: 26px; padding: 6px; }
   .phone img { border-radius: 21px; }
@@ -749,7 +750,7 @@ body.join-open { overflow: hidden; }
   .swatch { font-size: 0.88rem; padding-right: 0.8rem; }
   .members { gap: 0.8rem; }
   .member { flex-direction: row; align-items: flex-start; gap: 0.2rem; padding: 0.7rem; border-radius: 22px; }
-  .member-photo { flex: none; width: 104px; border-radius: 16px; }
+  .member-photo, .member-join .member-photo { flex: none; width: 104px; border-radius: 16px; }
   .initials { font-size: 2.6rem; }
   .join-plus { font-size: 3.4rem; }
   .member-body { padding: 0.2rem 0.4rem 0.2rem 0.8rem; }

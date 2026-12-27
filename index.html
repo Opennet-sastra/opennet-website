@@ -15,7 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <!-- Browsers keep these files for hours: change ?v= whenever style.css or script.js changes -->
+  <link rel="stylesheet" href="style.css?v=c94b57ad" />
   <script>
     document.documentElement.classList.add("js");
     /* Member photos: try assets/team/<file>, then the GitHub avatar, then initials. */
@@ -406,7 +407,20 @@
           </div>
         </article>
 
-        <article class="member reveal" style="--tint: var(--sky); --tilt: 1.5deg">
+        <article class="member reveal" style="--tint: var(--lilac); --tilt: 1.5deg">
+          <div class="member-photo">
+            <img src="assets/team/Indrajitvp.jpg" data-fallback="https://github.com/Indrajitvp.png?size=400" alt="Indrajit" width="400" height="400" loading="lazy" onerror="memberPhoto(this)" />
+            <span class="initials">I</span>
+          </div>
+          <div class="member-body">
+            <span class="member-role">Core contributor</span>
+            <h3>Indrajit</h3>
+            <p>The special themes, home-screen widgets, 3D campus buildings and the mobile redesign of nearly every screen.</p>
+            <a class="member-gh" href="https://github.com/Indrajitvp" target="_blank" rel="noopener">@Indrajitvp</a>
+          </div>
+        </article>
+
+        <article class="member reveal" style="--tint: var(--sky); --tilt: -1.5deg">
           <div class="member-photo">
             <img src="assets/team/SURYA-91234.jpg" data-fallback="https://github.com/SURYA-91234.png?size=400" alt="SURYA-91234" width="400" height="400" loading="lazy" onerror="memberPhoto(this)" />
             <span class="initials">S</span>
@@ -638,6 +652,6 @@
     </form>
   </dialog>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=b1c8817e" defer></script>
 </body>
 </html>
