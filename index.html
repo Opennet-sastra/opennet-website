@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>opennet: the SASTRA student app, built in the open</title>
-  <meta name="description" content="Attendance, marks, timetable, mess menu and a 3D campus map in one free, open-source app built by SASTRA students. No ads, no tracking, and your password stays on your phone." />
+  <meta name="description" content="Attendance, marks, timetable, mess menu, a 3D campus map and 23 special themes in one free, open-source app built by SASTRA students. No ads, no tracking, and your password stays on your phone." />
   <meta name="theme-color" content="#F6F3EA" />
   <meta property="og:title" content="opennet: the SASTRA student app, built in the open" />
   <meta property="og:description" content="Attendance, marks, timetable, mess menu and a 3D campus map in one free, open-source app built by SASTRA students." />
@@ -42,6 +42,7 @@
     <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="/app/">For students</a>
       <a href="#features">Features</a>
+      <a href="#themes">Themes</a>
       <a href="#privacy">Privacy</a>
       <a href="#watch">Watch</a>
       <a href="#community">Community</a>
@@ -58,9 +59,9 @@
     <!-- ============ HERO ============ -->
     <section class="hero">
       <div class="hero-copy">
-        <a class="announce reveal" href="#notifications">
-          <span class="announce-tag">New in <span data-version>v1.0.1</span></span>
-          <span>Roll-call reminders &amp; an evening attendance summary</span>
+        <a class="announce reveal" href="#themes">
+          <span class="announce-tag">New</span>
+          <span>23 special themes with scenery, motion &amp; sound</span>
           <span aria-hidden="true">→</span>
         </a>
         <h1 class="reveal" style="--d:80ms">
@@ -108,8 +109,8 @@
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Attendance</span><span>Bunk planner</span><span>Internal marks</span><span>CGPA planner</span><span>Exam halls</span><span>Timetable</span><span>Mess menu</span><span>3D campus map</span><span>Friends on the map</span><span>Fee dues</span><span>Syllabus PDFs</span><span>Academic calendar</span><span>Circulars</span><span>Roll-call reminders</span>
-        <span>Attendance</span><span>Bunk planner</span><span>Internal marks</span><span>CGPA planner</span><span>Exam halls</span><span>Timetable</span><span>Mess menu</span><span>3D campus map</span><span>Friends on the map</span><span>Fee dues</span><span>Syllabus PDFs</span><span>Academic calendar</span><span>Circulars</span><span>Roll-call reminders</span>
+        <span>Attendance</span><span>Bunk planner</span><span>Internal marks</span><span>CGPA planner</span><span>Exam halls</span><span>Timetable</span><span>Mess menu</span><span>3D campus map</span><span>Special themes</span><span>Friends on the map</span><span>Fee dues</span><span>Syllabus PDFs</span><span>Academic calendar</span><span>Circulars</span><span>Roll-call reminders</span>
+        <span>Attendance</span><span>Bunk planner</span><span>Internal marks</span><span>CGPA planner</span><span>Exam halls</span><span>Timetable</span><span>Mess menu</span><span>3D campus map</span><span>Special themes</span><span>Friends on the map</span><span>Fee dues</span><span>Syllabus PDFs</span><span>Academic calendar</span><span>Circulars</span><span>Roll-call reminders</span>
       </div>
     </div>
 
@@ -137,12 +138,12 @@
             <h3>A 3D campus map that works offline.</h3>
             <p>Every block, canteen and hostel, with the building you're in. Add friends to see who's at the library, shared as a building, never as GPS.</p>
           </div>
-          <div class="tile-shot"><img src="assets/screens/map.webp" alt="3D campus map around the Knowledge Resource Centre and LTC" loading="lazy" width="720" height="1480" /></div>
+          <div class="tile-shot"><img src="assets/screens/map.webp" alt="3D campus map around the Knowledge Resource Centre and LTC, with two friends marked on it" loading="lazy" width="720" height="1477" /></div>
         </article>
 
         <article class="tile tile-notif reveal" id="notifications">
           <div class="tile-copy">
-            <span class="tile-tag tag-new">New</span>
+            <span class="tile-tag">Notifications</span>
             <h3>It reminds you, so you don't have to.</h3>
             <p>Roll-call reminders for hostellers, a summary of today's attendance every evening, and a heads-up when marks or exams change. Quiet on holidays.</p>
           </div>
@@ -178,13 +179,58 @@
         <article class="tile tile-small tile-dark reveal">
           <span class="small-ico" aria-hidden="true">☾</span>
           <h3>Light, dark or auto</h3>
-          <p>Easy on the eyes at 2 AM before a CIA.</p>
+          <p>45 themes in all, easy on the eyes at 2 AM before a CIA.</p>
         </article>
         <article class="tile tile-small tile-sun reveal">
           <span class="small-ico" aria-hidden="true">⇣</span>
           <h3>Offline first</h3>
           <p>Opens instantly from the last sync, then refreshes.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- ============ THEMES ============ -->
+    <!--
+      Each swatch carries its theme's colours (from the app's palette.rs) and
+      swaps in assets/screens/themes/<data-theme>.webp. script.js does the swap
+      and plays through them until someone picks one.
+    -->
+    <section id="themes" class="themes" style="--t-bg:#150B09;--t-text:#F5ECDD;--t-sub:#DCC7B2;--t-primary:#EA4A31;--t-on:#160200;--t-surface:#2B1613;--t-border:#6A3A30">
+      <div class="themes-wrap">
+        <div class="themes-copy">
+          <p class="eyebrow reveal">Special themes</p>
+          <h2 class="reveal">Make it yours.</h2>
+          <p class="themes-lead reveal">23 special themes, each with its own scenery, motion and sound. Pick one and see. Sound stays off until you turn it on, and there are 22 plain themes if you like it calm.</p>
+          <div class="swatches reveal" id="swatches" role="group" aria-label="Preview a theme">
+            <button type="button" class="swatch" data-theme="webline-dark" aria-pressed="false" style="--t-bg:#090D20;--t-text:#F4F5FA;--t-sub:#CBD3EE;--t-primary:#D11C28;--t-on:#FFFFFF;--t-surface:#141D42;--t-border:#384788"><i aria-hidden="true"></i>Webline</button>
+            <button type="button" class="swatch" data-theme="stormforge-dark" aria-pressed="false" style="--t-bg:#090E17;--t-text:#F0F2F5;--t-sub:#C4D0E0;--t-primary:#6FB8FF;--t-on:#031427;--t-surface:#172132;--t-border:#40557A"><i aria-hidden="true"></i>Stormforge</button>
+            <button type="button" class="swatch" data-theme="arc-core-dark" aria-pressed="false" style="--t-bg:#17070A;--t-text:#F8EEE2;--t-sub:#EBCFBB;--t-primary:#C8161F;--t-on:#FFFFFF;--t-surface:#3A0F15;--t-border:#8A3436"><i aria-hidden="true"></i>Arc Core</button>
+            <button type="button" class="swatch" data-theme="sanctum-dark" aria-pressed="false" style="--t-bg:#03150F;--t-text:#EDF3EE;--t-sub:#C2DACE;--t-primary:#2CC77D;--t-on:#00180C;--t-surface:#0A2D22;--t-border:#27614C"><i aria-hidden="true"></i>Sanctum</button>
+            <button type="button" class="swatch" data-theme="gamma-dark" aria-pressed="false" style="--t-bg:#130A20;--t-text:#F1EFF3;--t-sub:#D2C7E0;--t-primary:#86C24A;--t-on:#0B1700;--t-surface:#231536;--t-border:#553C74"><i aria-hidden="true"></i>Gamma</button>
+            <button type="button" class="swatch" data-theme="vanguard-dark" aria-pressed="false" style="--t-bg:#0A1122;--t-text:#F0F2F5;--t-sub:#C6D1E6;--t-primary:#C22631;--t-on:#FFFFFF;--t-surface:#152443;--t-border:#41588A"><i aria-hidden="true"></i>Vanguard</button>
+            <button type="button" class="swatch" data-theme="night-claw-dark" aria-pressed="false" style="--t-bg:#09080F;--t-text:#F1F1F5;--t-sub:#CAC8DC;--t-primary:#A07BF5;--t-on:#0E0324;--t-surface:#161325;--t-border:#463C6E"><i aria-hidden="true"></i>Night Claw</button>
+            <button type="button" class="swatch" data-theme="tidebreaker-dark" aria-pressed="false" style="--t-bg:#031522;--t-text:#ECF6FC;--t-sub:#BFDAEA;--t-primary:#38B8F5;--t-on:#00192B;--t-surface:#082A44;--t-border:#24597C"><i aria-hidden="true"></i>Tidebreaker</button>
+            <button type="button" class="swatch" data-theme="trickster-dark" aria-pressed="false" style="--t-bg:#050F0A;--t-text:#F3F2E4;--t-sub:#CFDCC9;--t-primary:#E0AE3E;--t-on:#1D1300;--t-surface:#10271B;--t-border:#3A6349"><i aria-hidden="true"></i>Trickster</button>
+            <button type="button" class="swatch" data-theme="merc-dark" aria-pressed="false" style="--t-bg:#0E0C0E;--t-text:#F6F3F3;--t-sub:#D8CFD0;--t-primary:#C7171E;--t-on:#FFFFFF;--t-surface:#221F23;--t-border:#5A5058"><i aria-hidden="true"></i>Merc</button>
+            <button type="button" class="swatch" data-theme="red-vault-dark" aria-pressed="false" style="--t-bg:#1B0508;--t-text:#FBF1E6;--t-sub:#EBCDBF;--t-primary:#EDD9B0;--t-on:#2B070B;--t-surface:#400C13;--t-border:#8C3038"><i aria-hidden="true"></i>Red Vault</button>
+            <button type="button" class="swatch" data-theme="feral-dark" aria-pressed="false" style="--t-bg:#080F1E;--t-text:#F4F5F8;--t-sub:#CBD6EA;--t-primary:#F6C71E;--t-on:#1E1500;--t-surface:#14233F;--t-border:#3E5788"><i aria-hidden="true"></i>Feral</button>
+            <button type="button" class="swatch" data-theme="chaos-dark" aria-pressed="false" style="--t-bg:#13040F;--t-text:#FAEFF4;--t-sub:#E5C6D6;--t-primary:#D91D4F;--t-on:#FFFFFF;--t-surface:#300B25;--t-border:#7A2A55"><i aria-hidden="true"></i>Chaos</button>
+            <button type="button" class="swatch" data-theme="hidden-leaf-dark" aria-pressed="false" style="--t-bg:#160B04;--t-text:#FBF3EA;--t-sub:#E4CEB8;--t-primary:#FF8A1F;--t-on:#1F0D00;--t-surface:#2E1B0D;--t-border:#70492A"><i aria-hidden="true"></i>Hidden Leaf</button>
+            <button type="button" class="swatch" data-theme="cursed-void-dark" aria-pressed="false" style="--t-bg:#0A0820;--t-text:#F2F2FC;--t-sub:#CBC8EB;--t-primary:#55A2FF;--t-on:#00142E;--t-surface:#16133B;--t-border:#443F82"><i aria-hidden="true"></i>Cursed Void</button>
+            <button type="button" class="swatch" data-theme="shadow-rank-dark" aria-pressed="false" style="--t-bg:#050615;--t-text:#EFF4FD;--t-sub:#C2CCEA;--t-primary:#6E54F5;--t-on:#FFFFFF;--t-surface:#0E1335;--t-border:#3B3F8E"><i aria-hidden="true"></i>Shadow Rank</button>
+            <button type="button" class="swatch" data-theme="grand-voyage-light" aria-pressed="false" style="--t-bg:#DBF0FA;--t-text:#10293A;--t-sub:#33505F;--t-primary:#C81F2B;--t-on:#FFFFFF;--t-surface:#FFFFFF;--t-border:#93C6DD"><i aria-hidden="true"></i>Grand Voyage</button>
+            <button type="button" class="swatch" data-theme="outer-wall-dark" aria-pressed="false" style="--t-bg:#08140F;--t-text:#F2F1E8;--t-sub:#CBD6C8;--t-primary:#DDA85F;--t-on:#1C1003;--t-surface:#13281E;--t-border:#3F6452"><i aria-hidden="true"></i>Outer Wall</button>
+            <button type="button" class="swatch" data-theme="manga-ink-light" aria-pressed="false" style="--t-bg:#F6F1E4;--t-text:#16130F;--t-sub:#3D3832;--t-primary:#16130F;--t-on:#FFFFFF;--t-surface:#FFFFFF;--t-border:#BFB39D"><i aria-hidden="true"></i>Manga Ink</button>
+            <button type="button" class="swatch" data-theme="sakura-light" aria-pressed="false" style="--t-bg:#FFE9F0;--t-text:#3A1626;--t-sub:#6B3A4E;--t-primary:#D0246C;--t-on:#FFFFFF;--t-surface:#FFFFFF;--t-border:#F0AFC6"><i aria-hidden="true"></i>Sakura</button>
+            <button type="button" class="swatch" data-theme="sakura-dark" aria-pressed="false" style="--t-bg:#140F2B;--t-text:#FBEFF4;--t-sub:#DDCBE4;--t-primary:#FF9DC2;--t-on:#37091C;--t-surface:#241A49;--t-border:#54427F"><i aria-hidden="true"></i>Sakura Night</button>
+            <button type="button" class="swatch" data-theme="aura-dark" aria-pressed="false" style="--t-bg:#100728;--t-text:#FBF5E6;--t-sub:#D8CBEE;--t-primary:#FFC61A;--t-on:#211800;--t-surface:#211146;--t-border:#523A88"><i aria-hidden="true"></i>Aura</button>
+            <button type="button" class="swatch" data-theme="ronin-dark" aria-pressed="true" style="--t-bg:#150B09;--t-text:#F5ECDD;--t-sub:#DCC7B2;--t-primary:#EA4A31;--t-on:#160200;--t-surface:#2B1613;--t-border:#6A3A30"><i aria-hidden="true"></i>Ronin</button>
+          </div>
+        </div>
+        <figure class="themes-phone reveal">
+          <img id="theme-shot" src="assets/screens/themes/ronin-dark.webp" alt="opennet Home in the Ronin theme" loading="lazy" width="620" height="1234" />
+          <figcaption id="theme-name">Ronin</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -341,7 +387,7 @@
           <p class="eyebrow">Download</p>
           <h2>Get opennet.</h2>
           <p class="sec-lead">Official builds come straight from GitHub Releases, built by CI from the public source code. The app tells you when there's an update.</p>
-          <p class="release-line"><span class="pill-ver" data-version>v1.0.1</span> <span id="rel-date"></span></p>
+          <p class="release-line"><span class="pill-ver" data-version>v1.5.0</span> <span id="rel-date"></span></p>
           <div class="platforms" id="platforms">
             <a class="platform" data-os="android" href="https://github.com/Opennet-sastra/opennet/releases/latest/download/opennet-arm64.apk">
               <span class="platform-ico" aria-hidden="true">
