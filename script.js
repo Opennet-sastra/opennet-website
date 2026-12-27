@@ -275,10 +275,53 @@
     ["name", "email"].forEach((n) => form.elements[n].addEventListener("input", (e) => e.target.removeAttribute("aria-invalid")));
   }
 
+  /* ---------- themes: a swatch recolours the section and swaps the phone ---------- */
+  function setupThemes() {
+    const section = $("#themes");
+    if (!section) return;
+    const shot = $("#theme-shot");
+    const name = $("#theme-name");
+    const btns = $$(".swatch", section);
+    let want = "";
+    let picked = false;
+    let visible = false;
+
+    const show = async (btn) => {
+      const id = (want = btn.dataset.theme);
+      const img = new Image();
+      img.src = `assets/screens/themes/${id}.webp`;
+      try { await img.decode(); } catch (_) { return; }
+      if (want !== id) return; // another theme was picked while this one loaded
+      shot.classList.add("swap");
+      await new Promise((r) => setTimeout(r, REDUCED ? 0 : 220));
+      if (want !== id) return;
+      const label = btn.textContent.trim();
+      shot.src = img.src;
+      shot.alt = `opennet Home in the ${label} theme`;
+      name.textContent = label;
+      section.style.cssText = btn.style.cssText;
+      btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      const row = btn.parentNode; // one swipeable row on small screens
+      row.scrollTo({ left: btn.offsetLeft - row.offsetLeft - (row.clientWidth - btn.offsetWidth) / 2, behavior: REDUCED ? "auto" : "smooth" });
+      shot.classList.remove("swap");
+    };
+
+    btns.forEach((b) => b.addEventListener("click", () => { picked = true; show(b); }));
+    if (REDUCED || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.3 }).observe(section);
+    // plays through the themes until someone picks one; holds while the section is in use
+    setInterval(() => {
+      if (picked || !visible || document.hidden || section.matches(":focus-within, :hover")) return;
+      const i = btns.findIndex((b) => b.getAttribute("aria-pressed") === "true");
+      show(btns[(i + 1) % btns.length]);
+    }, 3500);
+  }
+
   setupNav();
   setupDownloads();
   setupReveal();
   setupHero();
+  setupThemes();
   setupShare();
   setupVideo();
   setupJoin();
