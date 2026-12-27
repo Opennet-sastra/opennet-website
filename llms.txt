@@ -18,3 +18,8 @@ Key facts:
 - [Source code](https://github.com/Opennet-sastra/opennet)
 - [Community site](https://opennet.punith.tech/)
 - [Privacy policy](https://opennet.punith.tech/privacy)
+
+## Videos
+- [opennet: the free, open-source student app (9 min)](https://www.youtube.com/watch?v=qdTjT5V1G_4)
+- [How the live campus map was built (15 min)](https://www.youtube.com/watch?v=RLXO40gANmI)
+- [What is SastraKit? (11 min)](https://www.youtube.com/watch?v=9G3QloiZxV4)

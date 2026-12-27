@@ -257,40 +257,124 @@
 
     <!-- ============ WATCH ============ -->
     <!--
-      The explainer video (assets/media/opennet-explainer.mp4, the web copy
-      from the opennet-video project). Each chapter button's data-t is the
-      chapter's start in seconds (opennet-video/src/sync.json).
+      The YouTube videos. Nothing loads from YouTube until someone presses play
+      or a chapter; then script.js puts the player in .vid-frame. Without
+      scripts the same links open YouTube. data-t is the chapter's start in seconds.
     -->
     <section id="watch" class="section">
       <header class="sec-head">
         <p class="eyebrow reveal">Watch</p>
         <h2 class="reveal">How opennet <em>actually</em> works.</h2>
-        <p class="sec-lead reveal">A nine-minute tour of the app and the thinking behind it: privacy by design, the Rust architecture, and how you can be part of it.</p>
+        <p class="sec-lead reveal">Three videos: the app, the live map, and the library underneath. Press play, or tap a chapter to jump straight to it.</p>
       </header>
 
-      <div class="watch reveal">
-        <div class="watch-video">
-          <video id="explainer" controls playsinline preload="metadata" poster="assets/media/explainer-poster.jpg" width="1920" height="1080">
-            <source src="assets/media/opennet-explainer.mp4" type="video/mp4" />
-          </video>
+      <article class="vid reveal" data-video="qdTjT5V1G_4" style="--tint: var(--sage)">
+        <div class="vid-main">
+          <div class="vid-frame">
+            <a class="vid-play" href="https://www.youtube.com/watch?v=qdTjT5V1G_4" target="_blank" rel="noopener" aria-label="Play: opennet: the free, open-source student app (9:22)">
+              <img src="assets/media/video-app.webp" alt="The app open on Attendance, with a card explaining the bunk planner" width="1280" height="720" loading="lazy" />
+              <span class="vid-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor" /></svg></span>
+              <span class="vid-len" aria-hidden="true">9:22</span>
+            </a>
+          </div>
+          <ul class="vid-facts"><li><b>1</b>Rust codebase for Android, Windows and Linux</li><li><b>0</b>opennet servers that see your marks</li><li><b>0</b>ads or trackers</li></ul>
         </div>
-        <div class="chapters-wrap">
-          <nav class="chapters" aria-label="Video chapters">
+        <div class="vid-side">
+          <div class="vid-copy">
+            <span class="tile-tag">The app</span>
+            <h3>opennet: the free, open-source student app</h3>
+            <p>Start here. What the app does, why your portal data stays on your phone, how one Rust codebase becomes three apps, and how you can join in.</p>
+          </div>
+          <nav class="chapters" aria-label="Chapters: opennet: the free, open-source student app">
             <p class="chapters-h">Chapters</p>
             <ol>
-              <li><button type="button" data-t="13.72"><span>0:13</span>The problem with the portal</button></li>
-              <li><button type="button" data-t="70.76"><span>1:10</span>What opennet does</button></li>
-              <li><button type="button" data-t="128.24"><span>2:08</span>Privacy is the architecture</button></li>
-              <li><button type="button" data-t="197.64"><span>3:17</span>Four pieces, one job each</button></li>
-              <li><button type="button" data-t="287.29"><span>4:47</span>Scraping that doesn't lie</button></li>
-              <li><button type="button" data-t="339.69"><span>5:39</span>Every feature, same shape</button></li>
-              <li><button type="button" data-t="392.84"><span>6:32</span>The design system</button></li>
-              <li><button type="button" data-t="421.49"><span>7:01</span>Campus map &amp; background jobs</button></li>
-              <li><button type="button" data-t="471.58"><span>7:51</span>Open source, open invitation</button></li>
+              <li><a href="https://www.youtube.com/watch?v=qdTjT5V1G_4&amp;t=13s" data-t="13" target="_blank" rel="noopener"><span>0:13</span>The problem with the portal</a></li>
+              <li><a href="https://www.youtube.com/watch?v=qdTjT5V1G_4&amp;t=70s" data-t="70" target="_blank" rel="noopener"><span>1:10</span>What opennet does</a></li>
+              <li><a href="https://www.youtube.com/watch?v=qdTjT5V1G_4&amp;t=128s" data-t="128" target="_blank" rel="noopener"><span>2:08</span>Privacy is the architecture</a></li>
+              <li><a href="https://www.youtube.com/watch?v=qdTjT5V1G_4&amp;t=197s" data-t="197" target="_blank" rel="noopener"><span>3:17</span>Four pieces, one job each</a></li>
+              <li><a href="https://www.youtube.com/watch?v=qdTjT5V1G_4&amp;t=287s" data-t="287" target="_blank" rel="noopener"><span>4:47</span>Scraping that doesn't lie</a></li>
+              <li><a href="https://www.youtube.com/watch?v=qdTjT5V1G_4&amp;t=339s" data-t="339" target="_blank" rel="noopener"><span>5:39</span>Every feature, same shape</a></li>
+              <li><a href="https://www.youtube.com/watch?v=qdTjT5V1G_4&amp;t=392s" data-t="392" target="_blank" rel="noopener"><span>6:32</span>The design system</a></li>
+              <li><a href="https://www.youtube.com/watch?v=qdTjT5V1G_4&amp;t=421s" data-t="421" target="_blank" rel="noopener"><span>7:01</span>Campus map &amp; background jobs</a></li>
+              <li><a href="https://www.youtube.com/watch?v=qdTjT5V1G_4&amp;t=471s" data-t="471" target="_blank" rel="noopener"><span>7:51</span>Open source, open invitation</a></li>
             </ol>
           </nav>
         </div>
-      </div>
+      </article>
+
+      <article class="vid reveal" data-video="RLXO40gANmI" style="--tint: var(--sky)">
+        <div class="vid-main">
+          <div class="vid-frame">
+            <a class="vid-play" href="https://www.youtube.com/watch?v=RLXO40gANmI" target="_blank" rel="noopener" aria-label="Play: How the live campus map was built (14:37)">
+              <img src="assets/media/video-map.webp" alt="An illustrated campus map with three friends pinned at the library, LTC and SOC" width="1280" height="720" loading="lazy" />
+              <span class="vid-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor" /></svg></span>
+              <span class="vid-len" aria-hidden="true">14:37</span>
+            </a>
+          </div>
+          <ul class="vid-facts"><li><b>30 m</b>grid squares, never your exact GPS</li><li><b>~70</b>updates a day per phone, down from about 11,500</li><li><b>4 bytes</b>per location, down from 144</li></ul>
+        </div>
+        <div class="vid-side">
+          <div class="vid-copy">
+            <span class="tile-tag">The campus map</span>
+            <h3>How the live campus map was built</h3>
+            <p>Three attempts at one feature: showing where your friends are without tracking anyone, for a whole campus, on almost no money.</p>
+          </div>
+          <nav class="chapters" aria-label="Chapters: How the live campus map was built">
+            <p class="chapters-h">Chapters</p>
+            <ol>
+              <li><a href="https://www.youtube.com/watch?v=RLXO40gANmI&amp;t=49s" data-t="49" target="_blank" rel="noopener"><span>0:49</span>"Bro, where are you?"</a></li>
+              <li><a href="https://www.youtube.com/watch?v=RLXO40gANmI&amp;t=101s" data-t="101" target="_blank" rel="noopener"><span>1:41</span>One rule: no server</a></li>
+              <li><a href="https://www.youtube.com/watch?v=RLXO40gANmI&amp;t=135s" data-t="135" target="_blank" rel="noopener"><span>2:15</span>Attempt 1: nearest landmark</a></li>
+              <li><a href="https://www.youtube.com/watch?v=RLXO40gANmI&amp;t=198s" data-t="198" target="_blank" rel="noopener"><span>3:18</span>What it would have cost</a></li>
+              <li><a href="https://www.youtube.com/watch?v=RLXO40gANmI&amp;t=249s" data-t="249" target="_blank" rel="noopener"><span>4:09</span>The 30-metre grid</a></li>
+              <li><a href="https://www.youtube.com/watch?v=RLXO40gANmI&amp;t=326s" data-t="326" target="_blank" rel="noopener"><span>5:26</span>A location in 4 bytes</a></li>
+              <li><a href="https://www.youtube.com/watch?v=RLXO40gANmI&amp;t=429s" data-t="429" target="_blank" rel="noopener"><span>7:09</span>Attempt 2: straight to Supabase</a></li>
+              <li><a href="https://www.youtube.com/watch?v=RLXO40gANmI&amp;t=492s" data-t="492" target="_blank" rel="noopener"><span>8:12</span>Attempt 3: MongoDB and a Worker</a></li>
+              <li><a href="https://www.youtube.com/watch?v=RLXO40gANmI&amp;t=635s" data-t="635" target="_blank" rel="noopener"><span>10:35</span>How the map is drawn</a></li>
+              <li><a href="https://www.youtube.com/watch?v=RLXO40gANmI&amp;t=730s" data-t="730" target="_blank" rel="noopener"><span>12:10</span>The final boss: Android</a></li>
+              <li><a href="https://www.youtube.com/watch?v=RLXO40gANmI&amp;t=818s" data-t="818" target="_blank" rel="noopener"><span>13:38</span>What it adds up to</a></li>
+            </ol>
+          </nav>
+        </div>
+      </article>
+
+      <article class="vid reveal" data-video="9G3QloiZxV4" style="--tint: var(--sun)">
+        <div class="vid-main">
+          <div class="vid-frame">
+            <a class="vid-play" href="https://www.youtube.com/watch?v=9G3QloiZxV4" target="_blank" rel="noopener" aria-label="Play: What is SastraKit? (10:30)">
+              <img src="assets/media/video-sastrakit.webp" alt="The four parts of SastraKit: captcha solver, scraper, storage and password manager" width="1280" height="720" loading="lazy" />
+              <span class="vid-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor" /></svg></span>
+              <span class="vid-len" aria-hidden="true">10:30</span>
+            </a>
+          </div>
+          <ul class="vid-facts"><li><b>4</b>parts: captcha, scraper, storage, password</li><li><b>5 MB</b>captcha solver that runs on the phone</li><li><b>~30</b>portal pages, each read its own way</li></ul>
+        </div>
+        <div class="vid-side">
+          <div class="vid-copy">
+            <span class="tile-tag">For builders</span>
+            <h3>What is SastraKit?</h3>
+            <p>The open-source library under opennet that logs in, reads the portal and remembers it, all on the phone. Use it to build your own app.</p>
+            <a class="link-arrow" href="https://github.com/Opennet-sastra/sastrakit" target="_blank" rel="noopener">Get sastrakit on GitHub →</a>
+          </div>
+          <nav class="chapters" aria-label="Chapters: What is SastraKit?">
+            <p class="chapters-h">Chapters</p>
+            <ol>
+              <li><a href="https://www.youtube.com/watch?v=9G3QloiZxV4&amp;t=29s" data-t="29" target="_blank" rel="noopener"><span>0:29</span>Where the idea came from</a></li>
+              <li><a href="https://www.youtube.com/watch?v=9G3QloiZxV4&amp;t=59s" data-t="59" target="_blank" rel="noopener"><span>0:59</span>The trouble with a server in the middle</a></li>
+              <li><a href="https://www.youtube.com/watch?v=9G3QloiZxV4&amp;t=132s" data-t="132" target="_blank" rel="noopener"><span>2:12</span>Turning the design around</a></li>
+              <li><a href="https://www.youtube.com/watch?v=9G3QloiZxV4&amp;t=185s" data-t="185" target="_blank" rel="noopener"><span>3:05</span>1. The captcha</a></li>
+              <li><a href="https://www.youtube.com/watch?v=9G3QloiZxV4&amp;t=296s" data-t="296" target="_blank" rel="noopener"><span>4:56</span>2. The scraper</a></li>
+              <li><a href="https://www.youtube.com/watch?v=9G3QloiZxV4&amp;t=369s" data-t="369" target="_blank" rel="noopener"><span>6:09</span>3. Storage</a></li>
+              <li><a href="https://www.youtube.com/watch?v=9G3QloiZxV4&amp;t=412s" data-t="412" target="_blank" rel="noopener"><span>6:52</span>4. The password manager</a></li>
+              <li><a href="https://www.youtube.com/watch?v=9G3QloiZxV4&amp;t=450s" data-t="450" target="_blank" rel="noopener"><span>7:30</span>Each part does one job</a></li>
+              <li><a href="https://www.youtube.com/watch?v=9G3QloiZxV4&amp;t=503s" data-t="503" target="_blank" rel="noopener"><span>8:23</span>Why it is a separate project</a></li>
+              <li><a href="https://www.youtube.com/watch?v=9G3QloiZxV4&amp;t=553s" data-t="553" target="_blank" rel="noopener"><span>9:13</span>Take it and build yours</a></li>
+            </ol>
+          </nav>
+        </div>
+      </article>
+
+      <p class="vid-note muted">Videos play from YouTube, which loads only when you press play.</p>
     </section>
 
     <!-- ============ COMMUNITY ============ -->

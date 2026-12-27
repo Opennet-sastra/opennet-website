@@ -166,22 +166,62 @@
     });
   }
 
-  /* ---------- watch: chapter buttons jump the explainer video ---------- */
-  function setupVideo() {
-    const video = $("#explainer");
-    if (!video) return;
-    const btns = $$(".chapters [data-t]");
-    const times = btns.map((b) => Number(b.dataset.t));
-    const mark = () => {
-      let cur = -1;
-      times.forEach((t, i) => { if (video.currentTime >= t - 0.25) cur = i; });
-      btns.forEach((b, i) => b.setAttribute("aria-current", String(i === cur)));
+  /* ---------- watch: YouTube players, loaded on the first play or chapter tap ---------- */
+  function setupVideos() {
+    const YT = "https://www.youtube-nocookie.com";
+    const cards = $$("[data-video]").map((el) => ({ el, frame: null, ready: false, chapters: $$("[data-t]", el) }));
+    const send = (card, msg) => card.frame && card.frame.contentWindow.postMessage(JSON.stringify(msg), YT);
+    const command = (card, func, args = []) => send(card, { event: "command", func, args });
+
+    const play = (card, at) => {
+      cards.forEach((c) => c !== card && command(c, "pauseVideo"));
+      if (card.ready) {
+        if (at !== null) command(card, "seekTo", [at, true]);
+        command(card, "playVideo");
+        return;
+      }
+      // not loaded yet (or still loading): start the player at the right second
+      const q = new URLSearchParams({ autoplay: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: location.origin, start: at || 0 });
+      const frame = document.createElement("iframe");
+      frame.src = `${YT}/embed/${card.el.dataset.video}?${q}`;
+      frame.title = $("h3", card.el).textContent;
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.addEventListener("load", () => send(card, { event: "listening" })); // asks the player to report its time
+      card.frame = frame;
+      $(".vid-frame", card.el).replaceChildren(frame);
+      frame.focus();
     };
-    btns.forEach((b) => b.addEventListener("click", () => {
-      video.currentTime = Number(b.dataset.t);
-      video.play().catch(() => {});
-    }));
-    video.addEventListener("timeupdate", mark);
+
+    const mark = (card, time) => {
+      let cur = null;
+      card.chapters.forEach((c) => { if (time >= Number(c.dataset.t) - 0.25) cur = c; });
+      card.chapters.forEach((c) => (c === cur ? c.setAttribute("aria-current", "true") : c.removeAttribute("aria-current")));
+    };
+
+    cards.forEach((card) => {
+      const on = (el, at) => el.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return; // open on YouTube in a new tab
+        e.preventDefault();
+        play(card, at);
+        const box = $(".vid-frame", card.el).getBoundingClientRect();
+        if (box.top < 80) $(".vid-frame", card.el).scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" });
+      });
+      on($(".vid-play", card.el), null);
+      card.chapters.forEach((c) => on(c, Number(c.dataset.t)));
+    });
+
+    addEventListener("message", (e) => {
+      if (e.origin !== YT) return;
+      const card = cards.find((c) => c.frame && c.frame.contentWindow === e.source);
+      if (!card) return;
+      let data;
+      try { data = JSON.parse(e.data); } catch (_) { return; }
+      if (data.event === "onReady" || data.event === "initialDelivery") card.ready = true;
+      if (data.info && typeof data.info.currentTime === "number") mark(card, data.info.currentTime);
+      if (data.info && data.info.playerState === 1) cards.forEach((c) => c !== card && command(c, "pauseVideo"));
+    });
   }
 
   /* ---------- join form: the "You?" card opens it, Web3Forms emails it ---------- */
@@ -323,7 +363,7 @@
   setupHero();
   setupThemes();
   setupShare();
-  setupVideo();
+  setupVideos();
   setupJoin();
   loadRelease();
   loadStars();

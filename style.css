@@ -568,32 +568,53 @@ button.member-join:focus-visible { outline: 2px solid var(--ink); outline-offset
 .disclaimer { font-size: 0.88rem; max-width: 46rem; color: #a9b6c9; }
 .footer-sig { margin-top: 1rem; font-size: 0.85rem; color: #8494ab; }
 
-/* ---------- responsive ---------- */
-.watch { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 1.1rem; margin-top: 1.1rem; }
-.watch-video {
-  position: relative; border-radius: var(--radius); overflow: hidden; background: var(--ink);
-  box-shadow: var(--shadow); aspect-ratio: 16 / 9;
+/* ---------- watch: a video, with what it covers beside it ---------- */
+.vid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.1rem; }
+.vid + .vid { margin-top: 3.5rem; }
+.vid-frame {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: var(--radius); background: var(--ink); box-shadow: var(--shadow);
 }
-.watch-video video, .watch-video img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* the topic list is as tall as the video and scrolls inside */
-.chapters-wrap { position: relative; }
-.chapters {
-  position: absolute; inset: 0; overflow: auto; padding: 1.3rem 1.2rem;
+.vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vid-play { display: block; height: 100%; }
+.vid-play:focus-visible { outline-offset: -6px; border-radius: var(--radius); }
+.vid-play img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
+.vid-play:hover img { transform: scale(1.025); }
+.vid-btn {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 84px; height: 84px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--ink); color: var(--paper);
+  box-shadow: 0 0 0 8px rgba(255, 253, 247, 0.6); transition: transform 0.25s cubic-bezier(.3,1.6,.5,1);
+}
+.vid-btn svg { width: 40px; height: 40px; }
+.vid-play:hover .vid-btn { transform: scale(1.08); }
+.vid-len { position: absolute; right: 1rem; bottom: 1rem; padding: 0.4rem 0.6rem; border-radius: 9px; background: var(--ink); color: var(--paper); font: 500 0.8rem/1 var(--mono); }
+.vid-facts { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+.vid-facts li { padding: 1rem 1.1rem; border-radius: 20px; background: var(--tint); color: var(--ink-2); font-size: 0.9rem; line-height: 1.35; }
+.vid-facts b { display: block; margin-bottom: 0.4rem; font: 800 1.7rem/1 var(--display); letter-spacing: -0.03em; color: var(--ink); }
+/* the panel is as tall as the video and its facts; the chapters scroll inside */
+.vid-side {
+  display: flex; flex-direction: column; min-height: 0; overflow: hidden;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
 }
-.chapters-h { font: 500 0.78rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--leaf); margin-bottom: 0.8rem; }
-.chapters ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.vid-copy { padding: 1.5rem 1.5rem 1.2rem; }
+.vid-copy .tile-tag { background: var(--tint); }
+.vid-copy h3 { margin: 0.9rem 0 0.6rem; font-size: 1.55rem; line-height: 1.1; }
+.vid-copy p { color: var(--ink-2); font-size: 0.98rem; }
+.vid-copy .link-arrow { display: inline-block; margin-top: 0.8rem; font-size: 0.95rem; }
+.vid-note { margin-top: 1.6rem; font-size: 0.9rem; }
+.chapters { flex: 1 1 0; min-height: 170px; overflow: auto; padding: 1rem 1rem 1.2rem; border-top: 1px solid var(--line); }
+.chapters-h { font: 500 0.78rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--leaf); margin: 0 0.5rem 0.6rem; }
+.chapters ol { list-style: none; margin: 0; padding: 0; }
 .chapters li + li { border-top: 1px dashed var(--line); }
-.chapters button {
-  display: flex; align-items: baseline; gap: 0.9rem; width: 100%; padding: 0.55rem 0.5rem; border: 0; border-radius: 12px;
-  background: none; color: var(--ink); font: inherit; font-size: 0.97rem; text-align: left; cursor: pointer;
-  transition: background 0.2s;
+.chapters a {
+  display: flex; align-items: baseline; gap: 0.9rem; padding: 0.55rem 0.5rem; border-radius: 12px;
+  color: var(--ink); font-size: 0.97rem; text-decoration: none; transition: background 0.2s;
 }
-.chapters button:hover { background: var(--paper-2); }
-.chapters button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
-.chapters button span { font: 500 0.78rem/1 var(--mono); color: var(--muted); min-width: 2.4rem; }
-.chapters button[aria-current="true"] { background: var(--sage); }
-.chapters button[aria-current="true"] span { color: var(--forest); }
+.chapters a:hover { background: var(--paper-2); }
+.chapters a:focus-visible { outline-offset: -3px; }
+.chapters a span { flex: none; font: 500 0.78rem/1 var(--mono); color: var(--muted); min-width: 2.6rem; }
+.chapters a[aria-current="true"] { background: var(--tint); }
+.chapters a[aria-current="true"] span { color: var(--ink); }
 
 /* ---------- join form ---------- */
 .join-dialog {
@@ -674,8 +695,8 @@ body.join-open { overflow: hidden; }
   .download { grid-template-columns: 1fr; }
   #faq { grid-template-columns: 1fr; }
   #faq .sec-head { position: static; margin-bottom: 0; }
-  .watch { grid-template-columns: 1fr; }
-  .chapters { position: static; }
+  .vid { grid-template-columns: 1fr; }
+  .chapters { flex: none; max-height: 290px; }
 }
 
 @media (max-width: 760px) {
@@ -734,8 +755,12 @@ body.join-open { overflow: hidden; }
   .member-body { padding: 0.2rem 0.4rem 0.2rem 0.8rem; }
   .member h3 { font-size: 1.2rem; margin: 0.55rem 0 0.3rem; }
   .member p { font-size: 0.88rem; margin-bottom: 0.6rem; }
-  .watch-video { border-radius: 22px; }
-  .chapters { border-radius: 22px; }
+  .vid-frame, .vid-side { border-radius: 22px; }
+  .vid-btn { width: 64px; height: 64px; }
+  .vid-btn svg { width: 30px; height: 30px; }
+  .vid-facts { gap: 0.5rem; margin-top: 0.8rem; }
+  .vid-facts li { padding: 0.75rem 0.7rem; border-radius: 16px; font-size: 0.78rem; }
+  .vid-facts b { font-size: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
