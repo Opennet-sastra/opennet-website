@@ -7,7 +7,7 @@
   <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-  <meta name="description" content="How the opennet app handles your data: portal data stays on your phone; Google sign-in shares only your name, email and photo." />
+  <meta name="description" content="How the opennet app handles your data: portal data stays on your device, and what optional features such as friends, the campus map and reports send." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -53,58 +53,64 @@
 
   <main>
     <h1>Privacy Policy</h1>
-    <p class="muted">For the opennet app (Android and desktop). Last updated: 5 December 2026.</p>
+    <p class="muted">For the opennet app (Android, Windows and Linux). Last updated: 28 December 2026.</p>
 
     <div class="card">
-      <p><strong>In short:</strong> your SASTRA portal data (attendance, marks, grades, timetable, fees, profile) and your portal password stay on your phone. We have no server that receives them and no database that stores them.</p>
-      <p>The only things that reach our servers are what you need for optional features: your Google name, email and photo when you sign in with Google, the friends you add, and, only if you share your location with friends, a campus zone name such as "library". We never sell data, show ads or track you.</p>
+      <p><strong>In short:</strong> your SASTRA portal data (attendance, marks, grades, timetable, fees, profile) and your portal password stay on your device. We have no server that receives them and no database that stores them.</p>
+      <p>The only things that reach our servers are what you need for optional features: your Google name, email and photo when you sign in with Google, your register number and the friends you add, where on campus you are (to about 10 metres, and only if you share it with friends), and any report you send us. We never sell data, show ads or track you.</p>
     </div>
 
     <p>opennet is a free, open-source student app built by the Opennet-sastra community. It is an independent project, not affiliated with or endorsed by SASTRA Deemed University. Its source code is public at <a href="https://github.com/Opennet-sastra/opennet" rel="noopener">github.com/Opennet-sastra/opennet</a>, so anyone can check what this policy says.</p>
 
-    <h2>1. Data that stays on your phone</h2>
-    <p>The app logs in to SASTRA's own student and parent portals directly from your phone and keeps what it reads in local storage on your device:</p>
+    <h2>1. Data that stays on your device</h2>
+    <p>The app logs in to SASTRA's own student and parent portals directly from your device and keeps what it reads in local storage on your device:</p>
     <ul>
       <li>Your register number and portal password, kept encrypted in your device's secure storage (Android Keystore / the operating system's credential store) and sent only to SASTRA's portal when the app logs in.</li>
       <li>Portal data: profile, attendance, internal marks, grades and CGPA, exam schedule, timetable, fees and hostel records.</li>
-      <li>The details you enter: hosteller or day scholar, gender (used to pick your mess menu) and date of birth (stored encrypted; used only to log in to SASTRA's parent portal).</li>
-      <li>Friends' timetables you add with a friend's register number and date of birth. These are fetched from SASTRA's parent portal and kept only on your phone.</li>
+      <li>The details you enter: hosteller or day scholar, gender (used to pick your mess menu) and date of birth (stored encrypted; used to log in to SASTRA's parent portal and, if you add friends, for the timetable card below).</li>
+      <li>Your friends' timetables. A timetable is shared only when both of you have accepted each other as friends: each friend's own app then shares what is needed to read their timetable from SASTRA's parent portal (see "Timetable card" below). You can't look someone up without them accepting. The timetables are kept only on your device.</li>
       <li>Settings such as theme, your lab batch and update preferences.</li>
     </ul>
-    <p>None of this is sent to us or to any third party. Signing out of an account, or uninstalling the app, deletes it from your phone.</p>
+    <p>Apart from the sealed timetable card described below, none of this is sent to us or to any third party. Signing out of a portal account deletes its data from your device, and uninstalling the app deletes the rest.</p>
 
     <h2>2. Data we receive (optional features)</h2>
-    <p>Some features need a small online service. We use <a href="https://supabase.com" rel="noopener">Supabase</a> as our hosting and database provider. You can use the rest of the app without signing in with Google.</p>
+    <p>Some features need a small online service. We use three providers to run it: <a href="https://supabase.com" rel="noopener">Supabase</a> (sign-in, reports, public data), <a href="https://www.cloudflare.com" rel="noopener">Cloudflare</a> (the server for friends and the map) and <a href="https://www.mongodb.com" rel="noopener">MongoDB</a> (that server's database). You can use the rest of the app without signing in with Google.</p>
     <table>
       <thead><tr><th>Data</th><th>When</th><th>Why</th></tr></thead>
       <tbody>
-        <tr><td>Google account: name, email address, profile photo and Google account ID</td><td>When you choose "Continue with Google"</td><td>To create your opennet account and let friends recognise you. Only your name and photo are shown to friends you add.</td></tr>
-        <tr><td>Friend list and invite codes</td><td>When you add a friend</td><td>To connect you with friends. Invite codes expire after 24 hours.</td></tr>
-        <tr><td>Campus zone (e.g. "library", "hostel")</td><td>Only if you turn on location sharing with friends</td><td>To show your friends which part of campus you are in. Only the zone name is sent, never GPS coordinates. Friends stop seeing it after 30 minutes without an update. Ghost mode stops sending it entirely.</td></tr>
+        <tr><td>Google account: name, email address, profile photo and Google account ID</td><td>When you choose "Continue with Google"</td><td>To create your opennet account and let friends recognise you.</td></tr>
+        <tr><td>Register number, taken from your student email address</td><td>When you use Friends</td><td>So friends can find you by it. Your name, photo and register number are shown to people you send a request to, people who send you one, and your friends.</td></tr>
+        <tr><td>Friend list and friend requests</td><td>When you add a friend</td><td>To connect you with friends. Nobody becomes your friend until one of you asks and the other accepts.</td></tr>
+        <tr><td>Timetable card: your register number and date of birth, encrypted</td><td>Once you and a friend have accepted each other</td><td>So their app can read your timetable from SASTRA's parent portal. Your device encrypts it for that one friend, so our server stores it but can't read it. Their app can, and those details also open SASTRA's parent portal, so add only people you trust. It is deleted from our server when either of you removes the other.</td></tr>
+        <tr><td>Your spot on campus, rounded to about 10 metres</td><td>Only if you allow location and share it with friends. On Android this can also happen while the app is closed, if you allow location "all the time"</td><td>To show the friends you share with where you are on the campus map. Your device turns its location into a square on a campus grid and sends that, not your GPS coordinates. Off campus, no spot is sent. Friends see you as "there now" for 30 minutes after the last update. The last spot is kept for up to one day so friends can see where you last were, then deleted. Ghost mode or turning sharing off deletes it at once.</td></tr>
+        <tr><td>Reports: what you write, an optional contact, app version, device type, a random install ID and, if you are signed in, your account</td><td>When you send "Report a problem"</td><td>To fix problems, and to limit reports to a few a day. <strong>The title and text are published as an issue on our public GitHub page</strong>, so don't put personal details in them. Your contact, account and install ID are never published.</td></tr>
+        <tr><td>Support payments: register number, amount and payment reference</td><td>Only if you choose to support opennet by UPI</td><td>To give you the supporter limits. The payment itself happens in your UPI app; opennet never sees your bank or card details.</td></tr>
       </tbody>
     </table>
-    <p>The app also downloads public data that needs no personal information: the academic calendar and mess menu (from our Supabase project), SASTRA's public website pages (updates, faculty directory, curriculum) and, once a day if enabled, the list of new app releases from GitHub. Like any internet request, these services can see your IP address.</p>
+    <p>The app also downloads public data that needs no personal information: the academic calendar and mess menu (from our Supabase project), SASTRA's public website pages (updates, faculty directory, curriculum) and, once a day if enabled, the list of new app releases from GitHub (the Microsoft Store version doesn't do this: the Store updates it). Like any internet request, these services can see your IP address.</p>
 
     <h2>3. Google user data</h2>
-    <p>When you sign in with Google, opennet requests only the basic scopes <code>openid</code>, <code>email</code> and <code>profile</code>. We use this data only to sign you in, show your name and photo to friends you choose, and keep your account working. We do not use Google user data for advertising, do not sell it, do not transfer it to anyone except our hosting provider (Supabase) to run the service, and do not use it to train any AI or machine-learning model.</p>
+    <p>When you sign in with Google, opennet requests only the basic scopes <code>openid</code>, <code>email</code> and <code>profile</code>. We use this data only to sign you in, show your name, photo and register number to friends as described above, and keep your account working. We do not use Google user data for advertising, do not sell it, do not transfer it to anyone except our hosting providers (Supabase, Cloudflare and MongoDB) to run the service, and do not use it to train any AI or machine-learning model.</p>
     <p>opennet's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
     <h2>4. How we protect it</h2>
     <ul>
       <li>All network traffic uses HTTPS.</li>
-      <li>Our database uses row-level security: you can read only your own profile and your friends' names, photos and current zone, never anyone else's.</li>
+      <li>Our server checks who is asking: you can read only your own profile and what your friends share with you.</li>
       <li>Passwords, your date of birth and your sign-in session are stored encrypted on your device.</li>
     </ul>
 
     <h2>5. Sharing</h2>
-    <p>We do not sell, rent or trade personal data. We share it only with Supabase, which stores it for us, and with the friends you add (your name, photo and, if you share it, your campus zone). We would disclose data only if required by law.</p>
+    <p>We do not sell, rent or trade personal data. We share it only with the providers that run the service for us (Supabase, Cloudflare and MongoDB) and with your friends (your name, photo, register number, timetable card and, if you share it, your spot on campus). Reports are published on GitHub without your contact or account. We would disclose data only if required by law.</p>
 
     <h2>6. Keeping and deleting your data</h2>
     <ul>
       <li>Your opennet account data is kept until you ask us to delete it.</li>
-      <li>Removing a friend removes that friendship. Unused invite codes expire after 24 hours.</li>
-      <li>To delete your opennet account and everything stored about you on our servers, <a href="https://github.com/Opennet-sastra/opennet/issues/new?title=Delete%20my%20opennet%20account" rel="noopener">open a request on GitHub</a> with the email you signed in with. We delete it within 30 days. You can also revoke opennet's access at any time from your Google account's <a href="https://myaccount.google.com/connections" rel="noopener">third-party connections</a> page.</li>
-      <li>Data on your phone is removed when you sign out or uninstall the app.</li>
+      <li>Removing a friend deletes the friendship and the timetable cards you shared. What their app already saved can stay on their device.</li>
+      <li>Your last spot on campus is deleted within one day of its last update.</li>
+      <li>Reports are deleted from our database 30 days after they are published. The public GitHub issue stays.</li>
+      <li>To delete your opennet account and everything stored about you on our servers, use <strong>More → Report a problem</strong> in the app, write "Delete my account", and put the email you signed in with in the contact box, which stays private. You can also <a href="https://github.com/Opennet-sastra/opennet/issues/new?title=Delete%20my%20opennet%20account" rel="noopener">ask on GitHub</a>, but that page is public, so don't write your email there. We delete it within 30 days. You can also revoke opennet's access at any time from your Google account's <a href="https://myaccount.google.com/connections" rel="noopener">third-party connections</a> page.</li>
+      <li>Data on your device is removed when you sign out or uninstall the app.</li>
     </ul>
 
     <h2>7. Children</h2>
