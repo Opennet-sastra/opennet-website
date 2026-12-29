@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delete your account · opennet</title>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <meta name="description" content="How to delete your opennet account and the data stored with it." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090d; --surface: #11161e; --line: #222b38; --text: #e6edf3;
+      --muted: #8b97a7; --green: #3fb950; --green-2: #7ee787;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --sans: "Space Grotesk", system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); }
+    header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; padding-bottom: 8px; }
+    .logo { font: 700 18px var(--mono); color: var(--text); text-decoration: none; }
+    .logo b { color: var(--green); font-weight: 700; }
+    header nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 15px; }
+    header nav a:hover { color: var(--text); }
+    h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.15; margin: 32px 0 8px; }
+    h2 { font-size: 22px; margin: 40px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+    h3 { font-size: 18px; margin: 24px 0 4px; }
+    p, li { color: #c9d4df; }
+    a { color: var(--green-2); }
+    ul { padding-left: 22px; }
+    li { margin: 6px 0; }
+    .muted { color: var(--muted); font-size: 15px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 20px 0; }
+    .card p { margin: 6px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { color: var(--text); font-weight: 600; }
+    td { color: #c9d4df; }
+    code { font: 14px var(--mono); background: var(--surface); padding: 1px 6px; border-radius: 6px; }
+    footer { margin-top: 56px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--line); }
+    @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border: none; padding: 4px 0; } tr { border-bottom: 1px solid var(--line); padding: 10px 0; } td:first-child { font-weight: 600; color: var(--text); } }
+    form { display: grid; gap: 14px; }
+    label { display: grid; gap: 6px; font-weight: 600; color: var(--text); }
+    label small { font-weight: 400; color: var(--muted); }
+    input[type=email], textarea { width: 100%; padding: 12px 14px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid #5b687a; border-radius: 10px; }
+    input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--green-2); outline-offset: 2px; }
+    button { justify-self: start; min-height: 48px; padding: 0 22px; font: 700 16px var(--sans); color: #04140a; background: var(--green-2); border: 0; border-radius: 10px; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    .trap { position: absolute; left: -9999px; }
+    #status { margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo"><b>{</b>opennet<b>}</b></a>
+    <nav><a href="/">Home</a><a href="https://github.com/Opennet-sastra/opennet" rel="noopener">GitHub</a></nav>
+  </header>
+
+  <main>
+    <h1>Delete your opennet account</h1>
+    <p>This is for the opennet app (Android, Windows and Linux), made by the Opennet-sastra community.</p>
+
+    <h2>In the app</h2>
+    <p>Works at once, from version 1.6.4:</p>
+    <ol>
+      <li>Open opennet and go to <strong>More → Account</strong>.</li>
+      <li>Tap <strong>Delete opennet account</strong> and confirm.</li>
+    </ol>
+
+    <h2>Without the app</h2>
+    <p>Send this form. We reply to the address to check it is yours, then delete the account within 30 days.</p>
+    <form class="card" id="delete-form" novalidate>
+      <label for="email">Google email you signed in with <small id="email-help">For students, your reg no @sastra.ac.in</small></label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-help status" />
+      <label for="note">Anything else <small>Optional. You can also use this for other privacy questions.</small></label>
+      <textarea id="note" name="note" rows="3" maxlength="1000"></textarea>
+      <input class="trap" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" />
+      <button type="submit">Send request</button>
+      <p id="status" role="status"></p>
+      <p class="muted">Sent by email through Web3Forms. We use it only to handle your request.</p>
+    </form>
+    <noscript><p>This form needs JavaScript.</p></noscript>
+
+    <h2>What is deleted</h2>
+    <ul>
+      <li>Your opennet account: Google name, email, photo and account ID.</li>
+      <li>Your register number, friends, friend requests and the sealed timetable details shared with friends.</li>
+      <li>Your last location on campus.</li>
+      <li>Our copy of problem reports you sent while signed in.</li>
+    </ul>
+
+    <h2>What stays</h2>
+    <ul>
+      <li>Support payment records (register number, amount, date and payment reference), if you made any. They are kept as a record of the payment.</li>
+      <li>Problem reports already published on GitHub. They don't show your name or contact.</li>
+      <li>Portal data on your own phone. We never had it. Sign out of the portal or uninstall the app to remove it.</li>
+    </ul>
+    <p>More in the <a href="/privacy/">privacy policy</a>.</p>
+  </main>
+
+  <footer>
+    <p class="muted">opennet is an independent community project. It is not affiliated with, endorsed by or supported by SASTRA Deemed University. · <a href="/">Home</a></p>
+  </footer>
+  <script>
+    (() => {
+      // The website's Web3Forms key: public by design, it can only email the maintainer.
+      const KEY = "c67cf59a-66ce-41d8-9829-2ce6cf6f14f4";
+      const form = document.getElementById("delete-form");
+      const status = document.getElementById("status");
+      const send = form.querySelector("button");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = form.elements.email;
+        const ok = email.value.trim() !== "" && email.checkValidity();
+        email.setAttribute("aria-invalid", String(!ok));
+        if (!ok) {
+          status.textContent = "Please enter the email you signed in with.";
+          email.focus();
+          return;
+        }
+        const body = new FormData();
+        body.append("access_key", KEY);
+        body.append("subject", "opennet: delete account request");
+        body.append("from_name", "opennet website");
+        body.append("email", email.value.trim());
+        body.append("note", form.elements.note.value.trim() || "-");
+        if (form.elements.botcheck.checked) body.append("botcheck", "on");
+        send.disabled = true;
+        status.textContent = "Sending…";
+        try {
+          const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || out.success === false) throw new Error(out.message || res.status);
+          form.reset();
+          status.textContent = "Request sent. We'll reply to that address before deleting the account.";
+        } catch {
+          status.textContent = "Couldn't send it. Check your internet and try again.";
+        }
+        send.disabled = false;
+      });
+    })();
+  </script>
+</body>
+</html>
