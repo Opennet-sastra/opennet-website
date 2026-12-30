@@ -246,6 +246,10 @@
         <div class="pl-intro">
           <h3>Choose what you can give</h3>
           <p>Even ₹10 a month helps. Fifty students giving ₹20 a month cover the servers.</p>
+          <h3>What you get</h3>
+          <p><b>₹10 to ₹99:</b> 10 friends instead of 5, and 150 friend and map requests a day, until the end of the semester.</p>
+          <p><b>₹100 or more:</b> the same, for good.</p>
+          <p>We add it by hand after your payment arrives, usually within a day.</p>
         </div>
         <form id="pledge-form" data-key="c67cf59a-66ce-41d8-9829-2ce6cf6f14f4" data-upi="6304893370@nyes" data-upi-name="opennet" novalidate>
           <div class="pl-start">
@@ -268,7 +272,8 @@
               </div>
             </fieldset>
             <div class="pl-fields">
-              <label class="field" id="pl-other-wrap" hidden><span>Amount in ₹</span><input name="other" type="number" inputmode="numeric" min="10" max="500" step="1" placeholder="₹10 to ₹500" /></label>
+              <label class="field" id="pl-other-wrap" hidden><span>Amount in ₹</span><input name="other" type="number" inputmode="numeric" min="10" max="1000" step="1" placeholder="₹10 to ₹1000" /></label>
+              <label class="field"><span>Register number <small>so we know whose limits to raise</small></span><input name="reg" inputmode="numeric" autocomplete="off" maxlength="12" /></label>
               <label class="field"><span>Name <small data-upi-only hidden>optional</small></span><input name="name" autocomplete="name" maxlength="80" /></label>
               <label class="field"><span>Email <small data-pledge-only>to tell you when payments open</small><small data-upi-only hidden>optional, for a monthly reminder</small></span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" /></label>
             </div>
@@ -276,7 +281,7 @@
             <button class="btn btn-sun" type="submit">Pledge ₹50 a month</button>
             <p class="pl-status" role="status" aria-live="polite"></p>
             <p class="pl-note" data-pledge-only>Nothing is charged now. Sent by email through Web3Forms; we use it only to contact you about your pledge.</p>
-            <p class="pl-note" data-upi-only hidden>Paid with your own UPI app, straight to opennet's UPI ID: no fees, no card details, nothing stored on this site. Name and email, if you give them, reach us by email through Web3Forms.</p>
+            <p class="pl-note" data-upi-only hidden>Paid with your own UPI app, straight to opennet's UPI ID: no fees, no card details, nothing stored on this site. Your register number goes in the payment note. Register number, name and email, if you give them, reach us by email through Web3Forms.</p>
           </div>
           <div class="pl-pay" hidden>
             <h3>Pay <span data-pay-amount>₹50</span> with UPI</h3>
@@ -391,7 +396,7 @@
       const form = $("#pledge-form");
       const UPI = (form.dataset.upi || "").trim();
       const PAYEE = (form.dataset.upiName || "opennet").trim();
-      const MIN = 10, MAX = 500;
+      const MIN = 10, MAX = 1000;
       const touch = matchMedia("(pointer: coarse)").matches;
       const submit = $("button[type=submit]", form);
       const status = $(".pl-status", form);
@@ -429,7 +434,7 @@
         label();
       });
       other.addEventListener("input", label);
-      ["name", "email", "other"].forEach((n) => form.elements[n].addEventListener("input", (e) => e.target.removeAttribute("aria-invalid")));
+      ["reg", "name", "email", "other"].forEach((n) => form.elements[n].addEventListener("input", (e) => e.target.removeAttribute("aria-invalid")));
 
       // Name, email, amount by email (Web3Forms). Throws on failure.
       async function record(kind) {
@@ -441,6 +446,7 @@
         body.append("from_name", "opennet website");
         body.append("name", name || "-");
         body.append("email", email || "-");
+        body.append("register number", form.elements.reg.value.trim() || "-");
         body.append("amount", `₹${a}`);
         body.append("how often", often);
         if (form.elements.botcheck.checked) body.append("botcheck", "on");
@@ -449,8 +455,14 @@
         if (!res.ok || out.success === false) throw new Error(out.message || res.status);
       }
 
+      // The app's note (features/upi): the register number tells us who paid.
+      function note() {
+        const reg = form.elements.reg.value.trim();
+        return reg ? `opennet support ${reg}` : "Support opennet";
+      }
+
       function upiLink(a) {
-        const q = new URLSearchParams({ pa: UPI, pn: PAYEE, am: a.toFixed(2), cu: "INR", tn: "Support opennet" });
+        const q = new URLSearchParams({ pa: UPI, pn: PAYEE, am: a.toFixed(2), cu: "INR", tn: note() });
         return "upi://pay?" + q.toString().replace(/\+/g, "%20");
       }
 
@@ -494,10 +506,11 @@
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         status.classList.remove("is-error");
-        const name = form.elements.name, email = form.elements.email;
+        const name = form.elements.name, email = form.elements.email, reg = form.elements.reg;
         const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
         let bad = null, why = "";
         if (!amount()) { other.setAttribute("aria-invalid", "true"); bad = other; why = `Enter an amount from ₹${MIN} to ₹${MAX}.`; }
+        else if (reg.value.trim() && !/^\d{6,12}$/.test(reg.value.trim())) { reg.setAttribute("aria-invalid", "true"); bad = reg; why = "A register number has only digits. Leave it empty to give without the extras."; }
         else if (!UPI && !name.value.trim()) { name.setAttribute("aria-invalid", "true"); bad = name; why = "Please fill in your name and email."; }
         else if ((!UPI || email.value.trim()) && !emailOk) { email.setAttribute("aria-invalid", "true"); bad = email; why = UPI ? "That email doesn't look right. Leave it empty if you prefer." : "Please fill in your name and email."; }
         if (bad) {
@@ -508,7 +521,7 @@
         }
         if (UPI) {
           // The payment doesn't wait for the email; a failed email is not the student's problem.
-          if (name.value.trim() || email.value.trim()) record("UPI support").catch(() => {});
+          if (reg.value.trim() || name.value.trim() || email.value.trim()) record("UPI support").catch(() => {});
           status.textContent = "";
           pay(amount());
           return;
