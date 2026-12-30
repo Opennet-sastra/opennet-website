@@ -412,7 +412,9 @@ em { font-style: normal; }
 .member h3 { font-size: 1.45rem; margin: 0.8rem 0 0.4rem; overflow-wrap: anywhere; }
 .member p { color: var(--ink-2); font-size: 0.94rem; margin-bottom: 1rem; }
 .member-gh { margin-top: auto; font: 500 0.85rem/1 var(--mono); color: var(--blue); text-decoration: none; }
-.member-gh:hover { text-decoration: underline; }
+.member-site { margin-top: auto; font: 500 0.85rem/1 var(--mono); color: var(--blue); text-decoration: none; }
+.member-site + .member-gh { margin-top: 0.7rem; }
+.member-gh:hover, .member-site:hover { text-decoration: underline; }
 
 .member-join { border: 2px dashed rgba(20, 35, 58, 0.3); background: transparent; box-shadow: none; }
 button.member-join { font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
