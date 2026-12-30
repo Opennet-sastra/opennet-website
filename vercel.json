@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/supabase/:api(auth|rest)/v1/:path*",
+      "destination": "https://bxvjxstnsjuizsieqeuu.supabase.co/:api/v1/:path*"
+    }
+  ]
+}
